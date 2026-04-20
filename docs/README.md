@@ -1,120 +1,77 @@
-# RD Design Copilot — Documentation Hub
+# RD Design Copilot — Documentation
 
-## TR Gate View — Where Are We?
+> 新人從這裡開始：[START-HERE/](START-HERE/) — 3 份文件、15 分鐘搞懂專案。
 
-```
-DISCOVER        DEFINE         DESIGN         DEVELOP           DELIVER
-TR0  TR1       TR2  TR3      TR4  TR5       TR6    TR7        TR8  TR9  TR10
- *    *         *    *        *    ~         .      .          ~    ~    .
-```
-`*` = gate passed | `~` = in progress | `.` = not started
-
-## 9 Essential Documents + 3 Gate Reviews
-
-| #    | Gate | Document | Status |
-|------|------|----------|--------|
-| E1   | TR1  | [00-discover/E1--project-brief-and-prd](00-discover/E1--project-brief-and-prd.md) | Approved |
-| E2   | TR2  | [01-define/E2--statement-of-work](01-define/E2--statement-of-work.md) + [01-define/adrs/](01-define/adrs/) | Approved |
-| E3   | TR3  | [01-define/E3--architecture-and-design](01-define/E3--architecture-and-design.md) (v2.0 · 2026-04-15 · VibeCoding 05 三部分骨架) | Active |
-| E4   | TR3  | [01-define/diagrams/E4--erd](01-define/diagrams/E4--erd.md) | Draft |
-| E5   | TR4  | [02-design/E5--api-design-specification](02-design/E5--api-design-specification.md) + [E5x--system-design-overview](02-design/E5x--system-design-overview.md) | Active |
-| E6   | TR5  | [02-design/E6x--schema-codegen-workflow](02-design/E6x--schema-codegen-workflow.md) | Active |
-| E7   | TR5  | [02-design/E7x--e2e-manual-scripts/](02-design/E7x--e2e-manual-scripts/) | Active |
-| GR6  | TR6  | [03-develop/GR6--code-complete](03-develop/GR6--code-complete.md) | Draft |
-| GR7  | TR7  | [03-develop/GR7--integration](03-develop/GR7--integration.md) | Draft |
-| E8   | TR8  | [04-deliver/E8--security-and-readiness-checklists](04-deliver/E8--security-and-readiness-checklists.md) | Draft |
-| E9   | TR9  | [04-deliver/E9--deployment-and-operations-guide](04-deliver/E9--deployment-and-operations-guide.md) | Draft |
-| GR10 | TR10 | [04-deliver/GR10--ga-readiness](04-deliver/GR10--ga-readiness.md) | Draft |
-
-## The 5D Phases
-
-| Phase    | Folder | Question | Gates |
-|----------|--------|----------|-------|
-| DISCOVER | [00-discover/](00-discover/_MOC.md) | What problem are we solving? | TR0-TR1 |
-| DEFINE   | [01-define/](01-define/_MOC.md) | How does the system work? | TR2-TR3 |
-| DESIGN   | [02-design/](02-design/_MOC.md) | What exactly do we build? | TR4-TR5 |
-| DEVELOP  | [03-develop/](03-develop/_MOC.md) | Does the code work? | TR6-TR7 |
-| DELIVER  | [04-deliver/](04-deliver/_MOC.md) | Can we ship and operate it? | TR8-TR10 |
-
-## Supporting Zones
-
-| Zone | Purpose |
-|------|---------|
-| [_domain-knowledge/](_domain-knowledge/_MOC.md) | RD 設計方法論專業知識 (SCAMPER, TRIZ, KT) + VibeCoding 工作流程手冊落地版（[VC00](_domain-knowledge/VC00--workflow-manual.md) / [VC01](_domain-knowledge/VC01--development-workflow-cookbook.md)） |
-| [_gap-analysis/](_gap-analysis/) | 缺口分析 vs 投資人/合約需求 |
-| [_meeting-minutes/](_meeting-minutes/) | 會議決策紀錄 |
-| [_superseded/](_superseded/_MOC.md) | 已被取代的文件版本 |
-
-## Knowledge Flow
+## 目錄結構
 
 ```
-00-discover (WHY)
-    |
-    v
-01-define (HOW) <---> _domain-knowledge (WHAT WE KNOW)
-    |
-    v
-02-design (WHAT TO BUILD)
-    |
-    v
-03-develop (CODE & VERIFY)
-    |
-    v
-04-deliver (SHIP & OPERATE)
-
-_gap-analysis <--- validates all zones
+docs/
+├── START-HERE/      ← 新人 15 分鐘入口（3 份）
+├── current/         ← 做事會用到的（8 份核心 + 子目錄）
+├── reference/       ← 活躍的背景知識（2 份）
+├── external/        ← 對外利害關係人文件（SoW / 合規 / 簡報）
+└── archive/         ← 歷史版本與已停用文件
 ```
 
-## Reading Paths
+## 快速路徑
 
-### Path A: New Team Member
-1. [E1--project-brief-and-prd](00-discover/E1--project-brief-and-prd.md) — What we are building and why
-2. [E1x--user-journey-map](00-discover/E1x--user-journey-map.md) — How users interact with the system
-3. [E3--architecture-and-design](01-define/E3--architecture-and-design.md) — Technical architecture overview
-4. [E6x--schema-codegen-workflow](02-design/E6x--schema-codegen-workflow.md) — How we work
+| 我是誰 / 我想幹嘛 | 讀這個 |
+|---|---|
+| 新進團隊成員 | [START-HERE/01 · 我們在做什麼](START-HERE/01-what-we-build.md) |
+| 想了解系統怎麼運作 | [START-HERE/02 · 系統怎麼運作](START-HERE/02-how-it-works.md) |
+| 要開始開發 | [START-HERE/03 · 怎麼開發](START-HERE/03-how-to-contribute.md) |
+| 半夜三點 on-call | [current/runbook-oncall.md](current/runbook-oncall.md) |
+| 這個系統會怎麼壞 | [current/failure-modes.md](current/failure-modes.md) |
 
-### Path B: Investor / Stakeholder
-1. [RD_Copilot_Executive_Summary](00-discover/presentations/RD_Copilot_Executive_Summary.md) — One-page architecture
-2. [RD_Copilot_BD_Pitch_v1](00-discover/presentations/RD_Copilot_BD_Pitch_v1.md) — Competitive advantages
-3. [E2--statement-of-work](01-define/E2--statement-of-work.md) — Timeline and progress
+## current/ — 做事會用到的（8 份）
 
-### Path C: Building a Feature
-1. [02-design/specs/](02-design/_MOC.md) — Find the technical spec
-2. [01-define/E3--architecture-and-design § Appendix](01-define/E3--architecture-and-design.md#appendix架構細節整合) — Visual references + SA architecture appendices (A-E, integrated into E3)
+| 檔案 | 用途 |
+|---|---|
+| [`project-brief-and-prd.md`](current/project-brief-and-prd.md) | 我們在做什麼、為誰做 |
+| [`architecture.md`](current/architecture.md) | 系統架構 + C4 圖 + 附錄 A-E |
+| [`api-spec.md`](current/api-spec.md) | 16 AI 端點規格 |
+| [`frontend-architecture.md`](current/frontend-architecture.md) | 前端結構 |
+| [`wbs.md`](current/wbs.md) | 工作分解與進度 |
+| [`deployment-guide.md`](current/deployment-guide.md) | 部署流程 |
+| [`runbook-oncall.md`](current/runbook-oncall.md) | On-call SOP |
+| [`failure-modes.md`](current/failure-modes.md) | 已知失敗模式 |
 
-### Path D: Understanding the Domain
-1. [_domain-knowledge/](_domain-knowledge/_MOC.md) — 方法論知識庫
+**子目錄**：
+- [`adrs/`](current/adrs/) — 7 份架構決策（時間膠囊，不要刪）
+- [`diagrams/`](current/diagrams/) — ERD 等視覺化
+- [`specs/`](current/specs/) — modules（7 Agent 介面）+ review-templates
+- [`wbs-workstreams/`](current/wbs-workstreams/) — WS-D~H feature workstreams
+- [`operations/`](current/operations/) — 2 份 rollout runbook
+- [`migrations/`](current/migrations/) — SQL migrations（程式碼）
+- [`e2e-manual-scripts/`](current/e2e-manual-scripts/) — 人工 E2E 測試腳本
 
-## VibeCoding Template Coverage (18/18)
+## reference/ — 活躍背景知識（2 份）
 
-| # | Template | Project Doc |
-|---|----------|-------------|
-| 00 | workflow_manual | [_domain-knowledge/VC00--workflow-manual](_domain-knowledge/VC00--workflow-manual.md) |
-| 01 | development_workflow_cookbook | [_domain-knowledge/VC01--development-workflow-cookbook](_domain-knowledge/VC01--development-workflow-cookbook.md) |
-| 02 | project_brief_and_prd | [00-discover/E1--project-brief-and-prd](00-discover/E1--project-brief-and-prd.md) |
-| 03 | bdd_guide | [02-design/E5x--bdd-scenarios](02-design/E5x--bdd-scenarios.md) |
-| 04 | adr_template | [01-define/adrs/](01-define/adrs/) |
-| 05 | architecture_and_design | [01-define/E3--architecture-and-design](01-define/E3--architecture-and-design.md) |
-| 06 | api_design_specification | [02-design/E5--api-design-specification](02-design/E5--api-design-specification.md) |
-| 07 | module_specification_and_tests | [02-design/specs/modules/](02-design/specs/modules/E5x--module-spec-index.md) |
-| 08 | project_structure_guide | [02-design/E5x--project-structure-guide](02-design/E5x--project-structure-guide.md) |
-| 09 | file_dependencies | [02-design/specs/E5x--file-dependencies](02-design/specs/E5x--file-dependencies.md) |
-| 10 | class_relationships | [02-design/specs/E5x--class-relationships](02-design/specs/E5x--class-relationships.md) |
-| 11 | code_review_and_refactoring | [03-develop/GR6x--code-review-guide](03-develop/GR6x--code-review-guide.md) |
-| 12 | frontend_architecture | [02-design/E5x--frontend-architecture](02-design/E5x--frontend-architecture.md) |
-| 13 | security_and_readiness_checklists | [04-deliver/E8--security-and-readiness-checklists](04-deliver/E8--security-and-readiness-checklists.md) |
-| 14 | deployment_and_operations | [04-deliver/E9--deployment-and-operations-guide](04-deliver/E9--deployment-and-operations-guide.md) |
-| 15 | documentation_and_maintenance | [04-deliver/E9x--documentation-maintenance-guide](04-deliver/E9x--documentation-maintenance-guide.md) |
-| 16 | wbs_development_plan | [01-define/E3x--wbs-development-plan](01-define/E3x--wbs-development-plan.md) |
-| 17 | frontend_information_architecture | [02-design/E5x--frontend-information-architecture](02-design/E5x--frontend-information-architecture.md) |
+| 檔案 | 用途 |
+|---|---|
+| [`methodology-overview.md`](reference/methodology-overview.md) | 8 步驟 E2E 整合流程（TRIZ+SCAMPER+KT 交織） |
+| [`assumption-risk-register.md`](reference/assumption-risk-register.md) | 活躍風險追蹤（TR-xx / BR-xx / LOF-xx） |
 
-## Document Status Legend
+## external/ — 對外利害關係人（這不是 RD 每天讀的）
 
-| Status | Meaning |
-|--------|---------|
-| Approved | Reviewed and accepted |
-| Active | Living document, updated regularly |
-| Draft | Work in progress |
-| Template | Gate review checklist, fill in during gate review |
-| Planned | Identified but not yet created |
-| Superseded | Replaced by newer version (see [_superseded/](_superseded/_MOC.md)) |
+| 對象 | 檔案 |
+|---|---|
+| 客戶 / 合約 | [`statement-of-work.md`](external/statement-of-work.md) · [`user-manual.md`](external/user-manual.md) |
+| 合規 / 資安 | [`security-checklist.md`](external/security-checklist.md) · [`privacy-compliance-seed.md`](external/privacy-compliance-seed.md) |
+| 投資人 / BD | [`market-sizing.md`](external/market-sizing.md) · [`competitive-landscape.md`](external/competitive-landscape.md) · [`stakeholder-brief.md`](external/stakeholder-brief.md) · [`presentations/`](external/presentations/) |
+
+## archive/ — 歷史
+
+| 類型 | 路徑 |
+|---|---|
+| WBS 舊版 | [`wbs-v1-workstream-organization.md`](archive/wbs-v1-workstream-organization.md) · [`wbs-addendum-d-to-h.md`](archive/wbs-addendum-d-to-h.md) |
+| 2026-04-20 精簡時停用 | [`deprecated-2026-04-20/`](archive/deprecated-2026-04-20/) — Gate 模板、方法論教學、流程手冊、specs/triz/explore/ux 等，需要時再挖 |
+| 更早已取代版本 | [`superseded/`](archive/superseded/) — 早期 PRD、狀態機、功能規格 |
+
+## 文件治理原則
+
+1. **當前即真相**：`current/` 裡的任何文件就是現行事實，不需要版本號比對
+2. **歷史不刪，只隔離**：停用的文件搬到 `archive/`，用 git mv 保留歷史
+3. **新人 15 分鐘**：進 `START-HERE/` 能答出「我們做什麼 / 怎麼做 / 我怎麼貢獻」就算過關
+4. **不寫文件解釋文件**：方法論寫在程式碼裡，就別在 docs 重複一次
+5. **Gate 應該是 CI 不是 Markdown**：`code-complete.md` / `integration.md` 這類 Gate 模板已停用，用自動化檢查取代

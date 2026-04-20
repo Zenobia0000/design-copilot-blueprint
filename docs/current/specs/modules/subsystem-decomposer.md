@@ -13,9 +13,9 @@
 ## 模組: `SubsystemDecomposerAgent`
 
 **原始檔**: 分散於 `backend/app/routers/scamper.py` (`/scamper/subsystem-suggestions`) + `backend/app/services/package_svg.py` + `backend/app/routers/spatial.py`
-**對應架構文件**: [`01-define/E3--architecture-and-design.md` Appendix A + E](../../../01-define/E3--architecture-and-design.md)
+**對應架構文件**: [`current/architecture.md` Appendix A + E](../../../current/architecture.md)
 **對應 BDD Feature**: Create Tab ② subsystem 流程（E5x BDD Feature 1 Background 所依賴）
-**對應 Spec**: [`specs/explore/E5x--subsystem-persistence-policy.md`](../explore/E5x--subsystem-persistence-policy.md) · [`specs/explore/E5x--three-tier-tree-review-checklist.md`](../explore/E5x--three-tier-tree-review-checklist.md)
+**對應 Spec**: [`specs/explore/subsystem-persistence-policy.md`](../explore/subsystem-persistence-policy.md) · [`specs/explore/three-tier-tree-review-checklist.md`](../explore/three-tier-tree-review-checklist.md)
 **對應 API**: `POST /scamper/subsystem-suggestions`, `PATCH /subsystems/{id}` (TBD — persistence router 待正式編號)
 
 ---

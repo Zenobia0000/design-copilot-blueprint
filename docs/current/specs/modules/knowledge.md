@@ -14,7 +14,7 @@
 ## 模組: `KnowledgeAgent`
 
 **原始檔**: `backend/app/agents/knowledge.py` (+ `backend/app/agents/knowledge_wb.py` 為 writeback 姊妹 agent)
-**對應架構文件**: [`01-define/E3--architecture-and-design.md` Appendix A §3 + §1.4 知識引用規範](../../../01-define/E3--architecture-and-design.md)
+**對應架構文件**: [`current/architecture.md` Appendix A §3 + §1.4 知識引用規範](../../../current/architecture.md)
 **對應 BDD Feature**: Cross-cutting（所有 Agent 調用本 agent 取 citation；PRD US-09）
 **對應服務**:
 - `backend/app/services/evidence_retrieval.py` — vector search over enterprise KB

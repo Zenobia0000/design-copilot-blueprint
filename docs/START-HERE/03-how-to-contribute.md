@@ -27,12 +27,12 @@ design-copilot-blueprint/
 
 | 場景 | 讀什麼 |
 |---|---|
-| 加新 API 端點 | [E5 API Spec](../02-design/E5--api-design-specification.md) + 對應 module spec |
-| 動 AI Agent 邏輯 | [E3 §11 Agent 詳細設計](../01-define/E3--architecture-and-design.md) + [specs/modules/](../02-design/specs/modules/) |
-| 改 DB schema | [ADR-001 BaaS-First](../01-define/adrs/ADR-001-baas-first-architecture.md) + `supabase/migrations/` |
-| 改狀態機 / Gate | [ADR-002 Server-side Logic](../01-define/adrs/ADR-002-server-side-business-logic.md) |
-| 加 LLM 呼叫 | [ADR-003 LLM Hardening](../01-define/adrs/ADR-003-llm-service-hardening.md) |
-| 動前端 | [E5x Frontend Architecture](../02-design/E5x--frontend-architecture.md) |
+| 加新 API 端點 | [E5 API Spec](../current/api-spec.md) + 對應 module spec |
+| 動 AI Agent 邏輯 | [E3 §11 Agent 詳細設計](../current/architecture.md) + [specs/modules/](../current/specs/modules/) |
+| 改 DB schema | [ADR-001 BaaS-First](../current/adrs/ADR-001-baas-first-architecture.md) + `supabase/migrations/` |
+| 改狀態機 / Gate | [ADR-002 Server-side Logic](../current/adrs/ADR-002-server-side-business-logic.md) |
+| 加 LLM 呼叫 | [ADR-003 LLM Hardening](../current/adrs/ADR-003-llm-service-hardening.md) |
+| 動前端 | [E5x Frontend Architecture](../current/frontend-architecture.md) |
 
 ## 開發流程
 
@@ -72,18 +72,16 @@ npm run test
 # 關鍵路徑：W17 前完成 smoke 測試
 ```
 
-## 5D 階段對照
+## 文件在哪裡
 
-| 5D | 你在這階段會碰到的文件 |
+| 你要什麼 | 去哪裡找 |
 |---|---|
-| DISCOVER | [`00-discover/`](../00-discover/_MOC.md) — PRD、使用者研究 |
-| DEFINE | [`01-define/`](../01-define/_MOC.md) — 架構、SoW、ADR、WBS |
-| DESIGN | [`02-design/`](../02-design/_MOC.md) — API Spec、Module Spec、BDD |
-| DEVELOP | [`03-develop/`](../03-develop/_MOC.md) — Code Complete、Integration |
-| DELIVER | [`04-deliver/`](../04-deliver/_MOC.md) — Security、Deployment、GA |
+| 做事會直接用到的規格與流程 | [`current/`](../current/) — PRD、架構、API、ADR、WBS、部署、GA |
+| 背景知識、方法論、調研結論 | [`reference/`](../reference/) — TRIZ/SCAMPER/KT、市場、使用者研究、pitch deck |
+| 已被取代的歷史版本 | [`archive/`](../archive/) — 除非在做考古，否則不用讀 |
 
 ## 想了解更多
 
-- **完整 Workflow Manual**：[`_domain-knowledge/VC00--workflow-manual.md`](../_domain-knowledge/VC00--workflow-manual.md)
-- **Cookbook**：[`_domain-knowledge/VC01--development-workflow-cookbook.md`](../_domain-knowledge/VC01--development-workflow-cookbook.md)
-- **Code Review Guide**：[`03-develop/GR6x--code-review-guide.md`](../03-develop/GR6x--code-review-guide.md)
+- **完整 Workflow Manual**：[`reference/workflow-manual.md`](../reference/workflow-manual.md)
+- **Cookbook**：[`reference/development-workflow-cookbook.md`](../reference/development-workflow-cookbook.md)
+- **Code Review Guide**：[`current/code-review-guide.md`](../current/code-review-guide.md)

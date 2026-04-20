@@ -7,7 +7,7 @@
 **主要作者/設計師 (Lead Author/Designer):** `RD Design Copilot Backend Team`
 **審核者 (Reviewers):** `架構團隊、前端團隊、QA`
 **狀態 (Status):** `Active`
-**相關 SD 文檔:** [`01-define/E3--architecture-and-design.md`](../01-define/E3--architecture-and-design.md) (Appendix A–E)
+**相關 SD 文檔:** [`current/architecture.md`](../current/architecture.md) (Appendix A–E)
 **OpenAPI 定義文件:** `backend/app/main.py` (FastAPI 自動生成 `/openapi.json` · Schema 源 → `backend/app/models/schemas.py`)
 **對應 VibeCoding 模板:** `06_api_design_specification.md`
 
@@ -62,7 +62,7 @@
 
 ### 2.3 請求與回應格式
 - `application/json` (UTF-8)；Pydantic `model_config.populate_by_name=True` → 接受 snake_case（BE 原生）與 camelCase（FE adapter）。
-- 詳見 [`specs/explore/E5x--tc-to-multipc-type-alignment.md`](specs/explore/E5x--tc-to-multipc-type-alignment.md)。
+- 詳見 [`specs/explore/tc-to-multipc-type-alignment.md`](specs/explore/tc-to-multipc-type-alignment.md)。
 
 ### 2.4 標準 HTTP Headers
 - `Authorization: Bearer <supabase-jwt>`（見 `backend/app/middleware/auth.py`）
@@ -199,7 +199,7 @@ ISO 8601 + UTC（e.g. `2026-04-15T10:00:00Z`）。
 > - **Deprecated 欄位**（仍保留於 schema 供舊資料讀取，但新寫入不填）：`physical_contradiction`、`sf_substance_1`、`sf_substance_2`、`sf_field`。
 > - **成功條件**：`type="TC"` 且 `improving_param`, `worsening_param` ∈ [1, 39]。
 > - **失敗條件**（不再 downgrade 至 PC）：`type=null` + `rationale` 非空，由前端導引使用者回 Socratic 追問。
-> - 詳見 [ADR-007](../01-define/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md) 與 E3 Appendix B §B.0。
+> - 詳見 [ADR-007](../current/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md) 與 E3 Appendix B §B.0。
 
 ### 7.5 資源：TRIZ (`triz.py`) ★ 核心
 | Method | Path | Response |
@@ -208,7 +208,7 @@ ISO 8601 + UTC（e.g. `2026-04-15T10:00:00Z`）。
 | POST | `/triz/sufield` | `SuFieldResponse` |
 | POST | `/triz/solve-layered` | `SolveTrizLayeredResponse` |
 
-> **ADR-007 (2026-04-15)**: `/triz/solve-layered` 若 request 缺 `sf_substance_1/2`、`sf_field`、`physical_contradiction` 欄位，後端於 agent 入口**自動派生**（`analyst.derive_su_field_from_tc` + `analyst.decompose_tc_to_pcs`）。派生產物僅於本次 response 回傳，**不回寫** `contradictions` 表。若 SF 派生失敗，L3 降級為 warning，L1/L2 不受影響。詳見 [ADR-007](../01-define/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md) 與 E3 Appendix B §B.0。
+> **ADR-007 (2026-04-15)**: `/triz/solve-layered` 若 request 缺 `sf_substance_1/2`、`sf_field`、`physical_contradiction` 欄位，後端於 agent 入口**自動派生**（`analyst.derive_su_field_from_tc` + `analyst.decompose_tc_to_pcs`）。派生產物僅於本次 response 回傳，**不回寫** `contradictions` 表。若 SF 派生失敗，L3 降級為 warning，L1/L2 不受影響。詳見 [ADR-007](../current/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md) 與 E3 Appendix B §B.0。
 
 ### 7.6 資源：SCAMPER / Subsystem (`scamper.py`)
 | Method | Path | Response |
@@ -267,7 +267,7 @@ ISO 8601 + UTC（e.g. `2026-04-15T10:00:00Z`）。
 ## 8. 資料模型/Schema 定義 (Data Models / Schema Definitions)
 
 **事實來源**：`backend/app/models/schemas.py`（單檔，~80+ Pydantic 類別）。
-**前端鏡像**：`src/types/generated/*.ts`（`pydantic2ts` 產出，見 [`E6x--schema-codegen-workflow.md`](E6x--schema-codegen-workflow.md)）。
+**前端鏡像**：`src/types/generated/*.ts`（`pydantic2ts` 產出，見 [`schema-codegen-workflow.md`](schema-codegen-workflow.md)）。
 
 ### 8.1 核心 Schema 索引（抽樣）
 
@@ -318,7 +318,7 @@ URL 路徑版本（未來 `/v2/`）；目前僅一版。
 ## 10. 附錄 (Appendix)
 
 ### 10.1 請求/回應範例
-見 [`E7x--e2e-manual-scripts/`](E7x--e2e-manual-scripts/) 中對應 cURL；E3 Appendix A 的容器圖呈現完整資料流。
+見 [`e2e-manual-scripts/`](e2e-manual-scripts/) 中對應 cURL；E3 Appendix A 的容器圖呈現完整資料流。
 
 ### 10.2 客戶端庫
 - 前端：`src/integrations/`（fetch wrapper + camelCase adapter）

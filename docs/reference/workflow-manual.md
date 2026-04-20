@@ -29,20 +29,20 @@
 ## 1. 使用原則（適用於兩種模式）
 
 - **以文檔為契約**：本專案以 `docs/` 為 SSOT；所有 gate 決策回溯至對應 E1–E9 / GRx 文件。
-- **小步快跑、可回溯**：ADR-001～ADR-005 已建立決策脈絡，見 [`01-define/adrs/`](../01-define/adrs/)。
-- **風險前置、代價後置**：Pre-CAD Gate（見 [`02-design/specs/review-templates/E5x--pre-cad-review-template`](../02-design/specs/review-templates/E5x--pre-cad-review-template.md)）在開發前攔截設計偏差。
+- **小步快跑、可回溯**：ADR-001～ADR-005 已建立決策脈絡，見 [`current/adrs/`](../current/adrs/)。
+- **風險前置、代價後置**：Pre-CAD Gate（見 [`current/specs/review-templates/pre-cad-review-template`](../current/specs/review-templates/pre-cad-review-template.md)）在開發前攔截設計偏差。
 - **模式可升降級**：專案主幹採完整流程（E1–E9 齊備）；子模組（如 WS-G L3 Su-Field 平行旁路）允許 MVP 節奏。
 
 **角色縮寫（RACI）：** PM、TL、ARCH、DEV、QA、SRE、SEC、OPS、DATA
 
 **本專案模板映射（VibeCoding → 5D）：**
-- 02 PRD → [`00-discover/E1--project-brief-and-prd.md`](../00-discover/E1--project-brief-and-prd.md)
-- 04 ADR → [`01-define/adrs/`](../01-define/adrs/)
-- 05 Architecture → [`01-define/E3--architecture-and-design.md`](../01-define/E3--architecture-and-design.md)
-- 06 API / 07 Module Spec → [`02-design/specs/`](../02-design/_MOC.md)
+- 02 PRD → [`current/project-brief-and-prd.md`](../current/project-brief-and-prd.md)
+- 04 ADR → [`current/adrs/`](../current/adrs/)
+- 05 Architecture → [`current/architecture.md`](../current/architecture.md)
+- 06 API / 07 Module Spec → [`current/specs/`](../README.md)
 - 08 Project Structure → TBD — <owner TBD> by <YYYY-MM-DD TBD>
-- 13 Security & Readiness → `04-deliver/E8--security-and-readiness-checklists` (Planned)
-- 14 Deployment & Ops → [`04-deliver/operations/`](../04-deliver/operations/) + `E9--deployment-and-operations-guide` (Draft)
+- 13 Security & Readiness → `current/security-checklist` (Planned)
+- 14 Deployment & Ops → [`current/operations/`](../current/operations/) + `deployment-guide` (Draft)
 
 ---
 
@@ -54,9 +54,9 @@
   - 需接入 BaaS（ADR-001）與 LLM 服務（ADR-003），含隱私種子文件審查
 - **子模組 MVP 允許範圍**：WS-G L3 Su-Field 平行旁路、WS-F TC→多 PC 分解等探索性 workstream。
 - 升級準則（MVP → 完整）：
-  - 觸及使用者內容／專案資料外流風險（見 [`E1x--privacy-compliance-seed`](../00-discover/E1x--privacy-compliance-seed.md)）
+  - 觸及使用者內容／專案資料外流風險（見 [`privacy-compliance-seed`](../reference/privacy-compliance-seed.md)）
   - 導入新外部 API 或跨團隊依賴
-  - 產品由 PoC 轉為 BD 銷售標的（見 [`RD_Copilot_BD_Pitch_v1`](../00-discover/presentations/RD_Copilot_BD_Pitch_v1.md)）
+  - 產品由 PoC 轉為 BD 銷售標的（見 [`RD_Copilot_BD_Pitch_v1`](../reference/presentations/RD_Copilot_BD_Pitch_v1.md)）
 
 ---
 
@@ -65,61 +65,61 @@
 ### A0 啟動與對齊（Kickoff）— 對應 DISCOVER TR0
 - 目標：對齊商業目標、成功指標、邊界與風險。
 - 產出：
-  - [`E1x--stakeholder-brief`](../00-discover/E1x--stakeholder-brief.md)（合併自 Executive Summary + BD Pitch）
-  - [`E1x--assumption-risk-register`](../00-discover/E1x--assumption-risk-register.md)
+  - [`stakeholder-brief`](../reference/stakeholder-brief.md)（合併自 Executive Summary + BD Pitch）
+  - [`assumption-risk-register`](../reference/assumption-risk-register.md)
 - 狀態：**已通過 TR0**（`*` 於 README gate view）
 
 ### A1 構想與規劃（PRD）— 對應 DISCOVER TR1
-- 產出：[`00-discover/E1--project-brief-and-prd.md`](../00-discover/E1--project-brief-and-prd.md)（v3.0, Approved）
+- 產出：[`current/project-brief-and-prd.md`](../current/project-brief-and-prd.md)（v3.0, Approved）
 - 支援文件：
-  - [`E1x--user-journey-map`](../00-discover/E1x--user-journey-map.md)
-  - [`E1x--competitive-landscape`](../00-discover/E1x--competitive-landscape.md)
-  - [`E1x--market-sizing`](../00-discover/E1x--market-sizing.md)（Draft — 待數據驗證）
-  - [`E1x--user-research-synthesis`](../00-discover/E1x--user-research-synthesis.md)（Draft — 待訪談）
+  - [`user-journey-map`](../reference/user-journey-map.md)
+  - [`competitive-landscape`](../reference/competitive-landscape.md)
+  - [`market-sizing`](../reference/market-sizing.md)（Draft — 待數據驗證）
+  - [`user-research-synthesis`](../reference/user-research-synthesis.md)（Draft — 待訪談）
 - Gate：**已通過 TR1**
 - RACI：PM R/A, TL/ARCH C
 
 ### A2 高層次架構（SA + ADR）— 對應 DEFINE TR2/TR3
 - 產出：
-  - [`01-define/E2--statement-of-work.md`](../01-define/E2--statement-of-work.md)（Approved, TR2 passed）
-  - [`01-define/E3--architecture-and-design.md`](../01-define/E3--architecture-and-design.md)（Approved, TR3 passed；含 Appendix A–E：Forward Subsystem Discovery / Forward TRIZ Solver / Reverse Anti-Anchor / State Machine / TRIZ→SCAMPER Flow）
-  - ADR-001..005 見 [`01-define/adrs/`](../01-define/adrs/)
-- 相關互動流：[`E3x--system-interaction-flow`](../01-define/E3x--system-interaction-flow.md)
+  - [`current/statement-of-work.md`](../current/statement-of-work.md)（Approved, TR2 passed）
+  - [`current/architecture.md`](../current/architecture.md)（Approved, TR3 passed；含 Appendix A–E：Forward Subsystem Discovery / Forward TRIZ Solver / Reverse Anti-Anchor / State Machine / TRIZ→SCAMPER Flow）
+  - ADR-001..005 見 [`current/adrs/`](../current/adrs/)
+- 相關互動流：[`system-interaction-flow`](../current/system-interaction-flow.md)
 - Gate：**已通過 TR2、TR3**
-- 待補：E4 ERD（Planned — [`01-define/diagrams/E4--06_erd`](../01-define/) TBD — <owner TBD> by <YYYY-MM-DD TBD>）
+- 待補：E4 ERD（Planned — [`current/diagrams/erd.md`](../current/diagrams/erd.md) TBD — <owner TBD> by <YYYY-MM-DD TBD>）
 
 ### A3 詳細設計（SDD + API）— 對應 DESIGN TR4/TR5
-- 主文檔：[`02-design/E5--system-design-overview.md`](../02-design/E5--system-design-overview.md)（Active，TR4 Gate 主文）
+- 主文檔：[`current/system-design-overview.md`](../current/system-design-overview.md)（Active，TR4 Gate 主文）
 - Specs（依領域）：
-  - UX：[`specs/ux/E5x--create-ux-spec`](../02-design/specs/ux/E5x--create-ux-spec.md)
-  - TRIZ：[`specs/triz/E5x--triz-layered-drilldown-optimization`](../02-design/specs/triz/E5x--triz-layered-drilldown-optimization.md)、[`E5x--triz-multi-solution-adoption-strategy`](../02-design/specs/triz/E5x--triz-multi-solution-adoption-strategy.md)
-  - Explore：[`specs/explore/`](../02-design/_MOC.md)（TC↔PC 型別對照 / Subsystem 持久化 / 三層樹 review）
-  - Review Templates：[`specs/review-templates/`](../02-design/_MOC.md)（MUST Rulebook / Pre-CAD / Evidence Matrix）
-- Workflow：[`E6x--schema-codegen-workflow`](../02-design/E6x--schema-codegen-workflow.md)、[`E7x--e2e-manual-scripts/`](../02-design/E7x--e2e-manual-scripts/)
+  - UX：[`specs/ux/create-ux-spec`](../current/specs/ux/create-ux-spec.md)
+  - TRIZ：[`specs/triz/triz-layered-drilldown-optimization`](../current/specs/triz/triz-layered-drilldown-optimization.md)、[`triz-multi-solution-adoption-strategy`](../current/specs/triz/triz-multi-solution-adoption-strategy.md)
+  - Explore：[`specs/explore/`](../README.md)（TC↔PC 型別對照 / Subsystem 持久化 / 三層樹 review）
+  - Review Templates：[`specs/review-templates/`](../README.md)（MUST Rulebook / Pre-CAD / Evidence Matrix）
+- Workflow：[`schema-codegen-workflow`](../current/schema-codegen-workflow.md)、[`e2e-manual-scripts/`](../current/e2e-manual-scripts/)
 - Gate：**TR4 已通過；TR5 進行中（`~`）**
 
 ### A4 開發與驗證（Build & Verify）— 對應 DEVELOP TR6/TR7
 - WBS：
-  - 主 WBS（release 軸）[`E3x--wbs-development-plan`](../01-define/E3x--wbs-development-plan.md) — WS-A API 對齊 / WS-B E2E 差距 / WS-C Mock→Live
-  - Addendum（feature 軸）[`E3x--wbs-development-plan-addendum`](../01-define/E3x--wbs-development-plan-addendum.md) — WS-D..H
-- Migrations：[`03-develop/migrations/`](../03-develop/) (001 MUST criteria, 002 KPI current value, 003 evidence entries)
+  - 主 WBS（release 軸）[`wbs-v1-workstream-organization`](../archive/wbs-v1-workstream-organization.md) — WS-A API 對齊 / WS-B E2E 差距 / WS-C Mock→Live
+  - Addendum（feature 軸）[`wbs-addendum-d-to-h`](../archive/wbs-addendum-d-to-h.md) — WS-D..H
+- Migrations：[`current/migrations/`](../current/) (001 MUST criteria, 002 KPI current value, 003 evidence entries)
 - Gate：**TR6 / TR7 尚未啟動（`.`）**；GR6 / GR7 模板待填
 - RACI：DEV R、TL/QA A
 
 ### A5 安全與上線審查 (Quality Gate) — 對應 DELIVER TR8
-- 產出：`04-deliver/E8--security-and-readiness-checklists` — **Planned**
-- 種子：[`E1x--privacy-compliance-seed`](../00-discover/E1x--privacy-compliance-seed.md)
+- 產出：`current/security-checklist` — **Planned**
+- 種子：[`privacy-compliance-seed`](../reference/privacy-compliance-seed.md)
 - Gate：進行中（`~`）；owner TBD — <owner TBD> by <YYYY-MM-DD TBD>
 
 ### A6 上線 (Launch) — 對應 DELIVER TR9/TR10
 - 產出：
-  - `04-deliver/E9--deployment-and-operations-guide`（Draft）
-  - Runbooks：[`runbook_pc_decomposition`](../04-deliver/operations/runbook_pc_decomposition.md)、[`TRIZ_Layered_Rollout_Runbook`](../04-deliver/operations/TRIZ_Layered_Rollout_Runbook.md)
-  - User Docs：[`E9x--user-manual-v0.1`](../04-deliver/E9x--user-manual-v0.1.md)
+  - `current/deployment-guide`（Draft）
+  - Runbooks：[`runbook_pc_decomposition`](../current/operations/runbook_pc_decomposition.md)、[`TRIZ_Layered_Rollout_Runbook`](../current/operations/TRIZ_Layered_Rollout_Runbook.md)
+  - User Docs：[`user-manual`](../current/user-manual.md)
 - Gate：TR9 進行中（`~`）、TR10 未啟動（`.`）；GR10 模板待填
 
 ### A* 跨階段：變更管理與文件治理
-- ADR 與 Superseded：見 [`_superseded/_MOC`](../_superseded/_MOC.md)
+- ADR 與 Superseded：見 [`archive/superseded/_MOC`](../archive/superseded/_MOC.md)
 - 會議決策：[`_meeting-minutes/`](../_meeting-minutes/)
 - Gap 驗證：[`_gap-analysis/`](../_gap-analysis/)
 
@@ -151,8 +151,8 @@ graph TD
 
 ### B0 Sprint 0：範圍界定與 Tech Spec
 - 已發生案例：
-  - WS-F TC→多 PC 分解，Tech Spec 內嵌於 [`specs/explore/E5x--tc-to-multipc-type-alignment`](../02-design/specs/explore/E5x--tc-to-multipc-type-alignment.md)
-  - WS-G L3 Su-Field 平行旁路，設計內嵌於 [`specs/triz/E5x--triz-layered-drilldown-optimization`](../02-design/specs/triz/E5x--triz-layered-drilldown-optimization.md)
+  - WS-F TC→多 PC 分解，Tech Spec 內嵌於 [`specs/explore/tc-to-multipc-type-alignment`](../current/specs/explore/tc-to-multipc-type-alignment.md)
+  - WS-G L3 Su-Field 平行旁路，設計內嵌於 [`specs/triz/triz-layered-drilldown-optimization`](../current/specs/triz/triz-layered-drilldown-optimization.md)
 - RACI：TL R/A、DEV C
 
 ### B1-Bn 迭代循環
@@ -161,7 +161,7 @@ graph TD
 - 最小安全：Secrets 管理（ADR-001 BaaS 配置中心）
 
 ### Bx MVP 上線 Gate
-- 輕量 Runbook 已就緒：見 [`04-deliver/operations/`](../04-deliver/operations/)
+- 輕量 Runbook 已就緒：見 [`current/operations/`](../current/operations/)
 - 完整 E8 Security Checklist 仍為 Planned，升級為完整流程前不得正式上線。
 
 升級提示：任一 WS 觸及使用者資料外流、跨團隊合約、或進入 BD 銷售軌道，立即回歸完整流程 A5/A6。
@@ -182,7 +182,7 @@ graph TD
 
 ## 6. Gate 準入/準出與度量（兩種模式通用）
 
-- **準入**：輸入文檔齊備、owner 已指派、風險已登記於 [`E1x--assumption-risk-register`](../00-discover/E1x--assumption-risk-register.md)
+- **準入**：輸入文檔齊備、owner 已指派、風險已登記於 [`assumption-risk-register`](../reference/assumption-risk-register.md)
 - **準出**：文檔完成度 ≥ 90%、審查簽核於 `_meeting-minutes/`、KPI 可驗證
 - **本專案當前度量**（2026-04-15）：
   - Gates passed：TR0, TR1, TR2, TR3, TR4（5/11）
@@ -215,15 +215,15 @@ graph TD
 
 | 文件 (File) | 目的 | 本專案對應 | 主要負責人 |
 | :--- | :--- | :--- | :--- |
-| `docs/planning/mvp_tech_spec.md` | 子 WS 的唯一契約 | 內嵌於 `02-design/specs/<domain>/` | TL / PM |
+| `docs/planning/mvp_tech_spec.md` | 子 WS 的唯一契約 | 內嵌於 `current/specs/<domain>/` | TL / PM |
 | `docs/dev/development_progress_report.md` | 進度透明化 | 以 WBS 表格 + `_meeting-minutes/` 同步 | TL / DEV |
-| `docs/launch/mvp_launch_checklist.md` | 輕量上線門禁 | [`04-deliver/operations/*Runbook.md`](../04-deliver/operations/) | SRE / OPS / TL |
+| `docs/launch/mvp_launch_checklist.md` | 輕量上線門禁 | [`current/operations/*Runbook.md`](../current/operations/) | SRE / OPS / TL |
 
 ### 8.2 通用規範 (General Specifications)
 
 #### 8.2.1 命名與路徑
 - 本專案命名慣例為 `E<n>[x]--kebab-case.md`，與 VibeCoding MVP 的 `kebab-case.md` 相容。
-- 子 WS MVP 文件存放於 `02-design/specs/<domain>/`。
+- 子 WS MVP 文件存放於 `current/specs/<domain>/`。
 
 #### 8.2.2 文件標頭
 - 本專案標頭範例（對齊 VibeCoding）：
@@ -236,11 +236,11 @@ graph TD
   ```
 
 #### 8.2.3 一致性規則
-- API 契約以 `E5--system-design-overview.md` §2-3 為準。
+- API 契約以 `current/system-design-overview.md` §2-3 為準。
 - 指標名稱統一（例如 `API Response Time`、`Gate Pass Rate`）。
 
 #### 8.2.4 版本與變更治理
-- 語義化版本 + Git 提交訊息，重大變更寫入 `01-define/adrs/`。
+- 語義化版本 + Git 提交訊息，重大變更寫入 `current/adrs/`。
 
 ### 8.3 文件結構範本
 - `mvp_tech_spec.md` / `development_progress_report.md` / `mvp_launch_checklist.md` 骨架：見原模板 [`VibeCoding_Workflow_Templates/00_workflow_manual.md`](../../rd_assistant_design_system/VibeCoding_Workflow_Templates/00_workflow_manual.md) §8.3，本專案不重複。

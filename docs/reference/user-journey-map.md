@@ -2,7 +2,7 @@
 
 > **版本**: v1.0 | **日期**: 2026-04-13
 > **說明**: 描述 RD 工程師在「沒有 RD Design Copilot」時的概念設計現狀旅程，用於識別痛點與機會點。
-> **驗證狀態**: 團隊假設 — 待客戶訪談驗證 (see E1x--user-research-synthesis.md)
+> **驗證狀態**: 團隊假設 — 待客戶訪談驗證 (see user-research-synthesis.md)
 
 ---
 

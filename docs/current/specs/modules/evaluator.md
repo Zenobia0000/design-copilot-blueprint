@@ -14,9 +14,9 @@
 ## 模組: `EvaluatorAgent`
 
 **原始檔**: `backend/app/agents/evaluator.py`
-**對應架構文件**: `[01-define/E3--architecture-and-design.md` Appendix D](../../../01-define/E3--architecture-and-design.md)
-**對應 BDD Feature**: `[docs/02-design/E5x--bdd-scenarios.md` §Feature 3 (Pre-CAD)](../../E5x--bdd-scenarios.md)
-**對應素材**: `[specs/review-templates/E5x--pre-cad-review-template.md](../review-templates/E5x--pre-cad-review-template.md)`
+**對應架構文件**: `[current/architecture.md` Appendix D](../../../current/architecture.md)
+**對應 BDD Feature**: `[docs/current/bdd-scenarios.md` §Feature 3 (Pre-CAD)](../../bdd-scenarios.md)
+**對應素材**: `[specs/review-templates/pre-cad-review-template.md](../review-templates/pre-cad-review-template.md)`
 **對應 API**: `POST /pre-cad-reviews/:rid/ai-analyze`, `GET /must/`*（`backend/app/routers/pre_cad.py`, `backend/app/routers/must.py`）
 
 ---
@@ -34,7 +34,7 @@
   1. `request.concept_route_id` 對應一個 `candidate` 或 `frozen` 狀態的 concept route。
   2. Concept route 的 `interface_contracts`、`bom_estimate`、`coupling_points` 至少部分填寫（完整度 ≥ 60%）。
   3. 使用者擁有 project 存取權。
-  4. MUST Rulebook 已為專案凍結（見 `[E5x--must-rulebook-template.md](../review-templates/E5x--must-rulebook-template.md)`）。
+  4. MUST Rulebook 已為專案凍結（見 `[must-rulebook-template.md](../review-templates/must-rulebook-template.md)`）。
 - **後置條件 (Postconditions)**:
   1. 回傳 `PreCadReport` 含 `must_results: MustResult[]`（長度恰為 6）與 `qualitative_scores: QualitativeScore[]`（長度恰為 4 維度，每維度 ≥ 1 項目）。
   2. 每 `MustResult.verdict ∈ {"pass", "conditional", "fail"}`（小寫 enum，不可為空）。

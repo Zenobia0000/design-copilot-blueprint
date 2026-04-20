@@ -3,7 +3,7 @@
 - **Status**: Planned
 - **Date**: 2026-04-15
 - **Owner**: Backend Team
-- **ADR**: [ADR-006 Harness Architecture](../../../01-define/adrs/ADR-006-harness-architecture.md)
+- **ADR**: [ADR-006 Harness Architecture](../../../current/adrs/ADR-006-harness-architecture.md)
 - **Scope**: `backend/app/*`（不動前端、不動 gate/evaluator registry）
 
 ## 1. 目的
@@ -14,7 +14,7 @@
 - **MCP** 雙向整合（server 曝露、client 消費）
 - **Skills 目錄** + **Solver Registry** 作為插件生態
 
-詳細決策理由見 [ADR-006](../../../01-define/adrs/ADR-006-harness-architecture.md)。
+詳細決策理由見 [ADR-006](../../../current/adrs/ADR-006-harness-architecture.md)。
 
 ## 2. 使用者決策（2026-04-15）
 
@@ -176,8 +176,8 @@ backend/app/
   - 掛載外部 tools（Tavily、Figma、Supabase MCP 等）
   - 工具以 `mcp__<server>__<tool>` 命名
 - 文件：
-  - 更新 `docs/01-define/E3--architecture-and-design.md` §11 反映 harness
-  - 更新 `docs/02-design/specs/E5x--project-structure-guide.md`
+  - 更新 `docs/current/architecture.md` §11 反映 harness
+  - 更新 `docs/current/specs/project-structure-guide.md`
   - README 新增「How to add a solver / skill」章節
   - `backend/docs/API_REFERENCE.md` 加入 MCP endpoint 說明
 

@@ -7,9 +7,9 @@
 **主要作者 (Lead Author):** `Frontend Lead`
 **狀態 (Status):** `Active`
 **對應 VibeCoding 模板:** `12_frontend_architecture_specification.md`
-**上游:** [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md) · [`E5--api-design-specification.md`](E5--api-design-specification.md)
+**上游:** [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md) · [`api-spec.md`](api-spec.md)
 
-> **說明**：本文件為骨架文件；具體 Create 頁 UX 與互動細節已在 [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md) 詳盡記錄。本檔聚焦跨頁面的架構級決策。
+> **說明**：本文件為骨架文件；具體 Create 頁 UX 與互動細節已在 [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md) 詳盡記錄。本檔聚焦跨頁面的架構級決策。
 
 ---
 
@@ -203,7 +203,7 @@ Source: `vite.config.ts`（完整檔案 L1–L39）
 - **React Query**：`staleTime` 預設較長、結合 `invalidateQueries` 精準失效。
 - **Memoization**：`React.memo` + `useMemo` 僅對明確瓶頸使用。
 - **Bundle budget**：主 bundle < 300KB gz — `TBD — <fe-lead TBD>`。
-- **LLM latency 緩解**：Create Tab ① 採 streaming UI（skeleton + 分層逐步顯示）；對應 `specs/triz/E5x--triz-layered-drilldown-optimization.md`。
+- **LLM latency 緩解**：Create Tab ① 採 streaming UI（skeleton + 分層逐步顯示）；對應 `specs/triz/triz-layered-drilldown-optimization.md`。
 
 ## 第六部分：可用性與無障礙設計
 
@@ -222,9 +222,9 @@ Source: `vite.config.ts`（完整檔案 L1–L39）
 
 ## 第八部分：前後端協作契約
 
-- **API 契約**：見 [`E5--api-design-specification.md`](E5--api-design-specification.md)。
-- **Schema codegen**：Pydantic → TS 一鍵同步，見 [`E6x--schema-codegen-workflow.md`](E6x--schema-codegen-workflow.md)。
-- **命名轉換**：前端 camelCase、後端 snake_case；`src/integrations/` 擔任 adapter。參 [`specs/explore/E5x--tc-to-multipc-type-alignment.md`](specs/explore/E5x--tc-to-multipc-type-alignment.md)。
+- **API 契約**：見 [`api-spec.md`](api-spec.md)。
+- **Schema codegen**：Pydantic → TS 一鍵同步，見 [`schema-codegen-workflow.md`](schema-codegen-workflow.md)。
+- **命名轉換**：前端 camelCase、後端 snake_case；`src/integrations/` 擔任 adapter。參 [`specs/explore/tc-to-multipc-type-alignment.md`](specs/explore/tc-to-multipc-type-alignment.md)。
 - **錯誤契約**：後端 `{error:{type,code,message,param,request_id}}` → 前端 normalize 成 `ApiError` 物件並 toast。
 
 ## 第九部分：監控、日誌與安全
@@ -243,7 +243,7 @@ Source: `vite.config.ts`（完整檔案 L1–L39）
 - [ ] 有 hook 隔離 API 呼叫？避免組件內直接 fetch？
 - [ ] 無障礙：focus / aria / keyboard？
 - [ ] Error boundary / loading skeleton / empty state 三態齊備？
-- [ ] BDD scenario（`E5x--bdd-scenarios.md`）有對應？
+- [ ] BDD scenario（`bdd-scenarios.md`）有對應？
 - [ ] E7x 手測腳本有覆蓋關鍵路徑？
 
 ---
@@ -251,11 +251,11 @@ Source: `vite.config.ts`（完整檔案 L1–L39）
 ## 附錄
 
 ### A. 延伸閱讀（已在其他 spec 覆蓋）
-- Create 頁完整 UX → [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md)
-- 資訊架構總覽 → [`E5x--frontend-information-architecture.md`](E5x--frontend-information-architecture.md)
-- 檔案依賴 → [`specs/E5x--file-dependencies.md`](specs/E5x--file-dependencies.md)
-- 類別關係 → [`specs/E5x--class-relationships.md`](specs/E5x--class-relationships.md)
-- 專案結構 → [`E5x--project-structure-guide.md`](E5x--project-structure-guide.md)
+- Create 頁完整 UX → [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md)
+- 資訊架構總覽 → [`frontend-information-architecture.md`](frontend-information-architecture.md)
+- 檔案依賴 → [`specs/file-dependencies.md`](specs/file-dependencies.md)
+- 類別關係 → [`specs/class-relationships.md`](specs/class-relationships.md)
+- 專案結構 → [`project-structure-guide.md`](project-structure-guide.md)
 
 ### B. TBD 清單
 - Bundle budget 定案 · Storybook 建置 · i18n 策略 · 完整 design token · monitoring 方案

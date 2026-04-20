@@ -13,8 +13,8 @@
 ## 模組: `AntiAnchorAgent`
 
 **原始檔**: `backend/app/routers/anti_anchor.py` + `backend/app/routers/validation.py`（主邏輯目前嵌入 router，後續預計抽 `agents/anti_anchor.py`）
-**對應架構文件**: [`01-define/E3--architecture-and-design.md` Appendix C](../../../01-define/E3--architecture-and-design.md)
-**對應 BDD Feature**: [`E5x--bdd-scenarios.md` §Feature 2](../../E5x--bdd-scenarios.md)
+**對應架構文件**: [`current/architecture.md` Appendix C](../../../current/architecture.md)
+**對應 BDD Feature**: [`bdd-scenarios.md` §Feature 2](../../bdd-scenarios.md)
 **對應 API**: `POST /alternatives/anti-anchor`, `POST /alternatives/validation-passport`
 
 ---

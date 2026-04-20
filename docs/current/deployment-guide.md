@@ -148,7 +148,7 @@ deploy:
 ## 📋 Deployment Checklist
 
 ### Pre-Deployment
-- [ ] 所有 PR 已 code review 通過（見 [GR6x Code Review Guide](../03-develop/GR6x--code-review-guide.md)）
+- [ ] 所有 PR 已 code review 通過（見 [GR6x Code Review Guide](../current/code-review-guide.md)）
 - [ ] `npm run lint` / `npm run build` / `npm run test` 綠燈
 - [ ] `ruff check backend/app` / `pytest backend/tests` 綠燈
 - [ ] Supabase migrations 已於 staging 驗證（`supabase/migrations/`）
@@ -286,7 +286,7 @@ curl http://localhost:8000/health
 ### Supabase Schema as Code
 - `supabase/migrations/*.sql` — 27 張表 + RLS
 - `supabase/migrations/002_rls_policies.sql` — RLS 策略
-- 其他 migration 詳見 [`docs/03-develop/_MOC.md`](../03-develop/_MOC.md)
+- 其他 migration 詳見 [`docs/README.md`](../README.md)
 
 ### Kubernetes / Terraform
 v1.0 未使用。評估 TBD by 2026-Q4 TBD（Owner：Infra TBD）。
@@ -295,7 +295,7 @@ v1.0 未使用。評估 TBD by 2026-Q4 TBD（Owner：Infra TBD）。
 
 ## 🔐 Security Considerations
 
-部署相關安全事項統一於 [`E8 Security Checklist`](E8--security-and-readiness-checklists.md)，重點：
+部署相關安全事項統一於 [`E8 Security Checklist`](security-checklist.md)，重點：
 
 - [x] 基礎鏡像來自官方 alpine
 - [ ] 鏡像漏洞掃描 — TBD by 2026-Q3 TBD
@@ -318,9 +318,9 @@ v1.0 未使用。評估 TBD by 2026-Q4 TBD（Owner：Infra TBD）。
 | Release Deployment | 本文件（E9） |
 | Feature Rollout — TRIZ Layered | [`operations/TRIZ_Layered_Rollout_Runbook.md`](operations/TRIZ_Layered_Rollout_Runbook.md) |
 | Emergency Rollback — PC Decomposition | [`operations/runbook_pc_decomposition.md`](operations/runbook_pc_decomposition.md) |
-| Security / Readiness | [`E8--security-and-readiness-checklists.md`](E8--security-and-readiness-checklists.md) |
-| Documentation Maintenance | [`E9x--documentation-maintenance-guide.md`](E9x--documentation-maintenance-guide.md) |
-| User Manual | [`E9x--user-manual-v0.1.md`](E9x--user-manual-v0.1.md) |
+| Security / Readiness | [`security-checklist.md`](security-checklist.md) |
+| Documentation Maintenance | [`documentation-guide.md`](documentation-guide.md) |
+| User Manual | [`user-manual.md`](user-manual.md) |
 
 ---
 

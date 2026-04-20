@@ -52,7 +52,7 @@ DB Trigger 檢查 Gate 條件 → 狀態轉換
 
 ## 想了解更多
 
-- **完整架構（含 C4 圖、Appendix A-E）**：[01-define/E3--architecture-and-design.md](../01-define/E3--architecture-and-design.md)
-- **API 規格**：[02-design/E5--api-design-specification.md](../02-design/E5--api-design-specification.md)
-- **ADR 全集**：[01-define/adrs/](../01-define/adrs/)
+- **完整架構（含 C4 圖、Appendix A-E）**：[current/architecture.md](../current/architecture.md)
+- **API 規格**：[current/api-spec.md](../current/api-spec.md)
+- **ADR 全集**：[current/adrs/](../current/adrs/)
 - **下一步**：[03-how-to-contribute.md](03-how-to-contribute.md) 看怎麼動手開發

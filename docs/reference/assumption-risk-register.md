@@ -36,7 +36,7 @@
 | ID    | 風險描述                                                 | 機率 (1-5) | 衝擊 (1-5) | 風險分數 | 擁有者       | 因應策略                                          |
 | ----- | ---------------------------------------------------- | -------- | -------- | ---- | --------- | --------------------------------------------- |
 | BR-01 | **市場採納速度低於預期** — RD 工程師對新工具的學習曲線抗拒                   | 4        | 4        | 16   | [PM]      | 提供免費 Pilot + 密集 onboarding + Champion Program |
-| BR-02 | **法規 / IP 風險** — 客戶設計資料的隱私合規 (PDPA/GDPR) 未達標         | 3        | 5        | 15   | [Legal]   | 提前啟動法務審查 (見 E1x--privacy-compliance-seed.md)  |
+| BR-02 | **法規 / IP 風險** — 客戶設計資料的隱私合規 (PDPA/GDPR) 未達標         | 3        | 5        | 15   | [Legal]   | 提前啟動法務審查 (見 privacy-compliance-seed.md)  |
 | BR-03 | **資金跑道 (Funding Runway)** — 產品尚未 PMF 時資金耗盡           | 3        | 5        | 15   | [CEO/CFO] | 控制 burn rate、設定 PMF milestone 與融資時點           |
 | BR-04 | **關鍵人才依賴 (Key-Person Dependency)** — 核心開發者 / 領域專家離職  | 3        | 4        | 12   | [HR/CTO]  | 知識文件化、交叉培訓、equity vesting                     |
 | BR-05 | **Vendor Lock-in on Anthropic API** — 對單一 LLM 供應商的依賴 | 3        | 4        | 12   | [CTO]     | 抽象化 LLM 介面層、定期評估替代供應商 (OpenAI/Gemini)         |
@@ -84,7 +84,7 @@
 
 ### 4. BR-02 法規 / IP 風險 (P×I = 15) — **Mitigate**
 
-- **立即**: 啟動 PDPA 合規評估 (見 E1x--privacy-compliance-seed.md)。
+- **立即**: 啟動 PDPA 合規評估 (見 privacy-compliance-seed.md)。
 - **短期**: 租戶隔離架構設計 + 資料加密方案。
 - **中期**: SOC 2 Type I 認證準備。
 

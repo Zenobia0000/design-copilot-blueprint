@@ -89,7 +89,7 @@ backend/app/
 
 ### 分階段執行（≈6 phases）
 
-詳細計畫見 `docs/02-design/specs/backend-harness/E5x--harness-refactor-plan.md`。要點：
+詳細計畫見 `docs/current/specs/backend-harness/harness-refactor-plan.md`。要點：
 
 - **Phase 0**：加入 `pydantic-ai` + `mcp` 依賴、建立 `harness/` 空模組（無行為改變）
 - **Phase 1**：Tool registry + MCP server 殼；`triz_kb` 工具曝露 MCP
@@ -143,7 +143,7 @@ backend/app/
 ## Related
 
 - `/home/os-sunnie.gd.weng/.claude/plans/snoopy-dazzling-marble.md`：本決策背後的完整研究（四大 harness 架構比較 + 決策矩陣）
-- `docs/02-design/specs/backend-harness/E5x--harness-refactor-plan.md`：分階段實作計畫
+- `docs/current/specs/backend-harness/harness-refactor-plan.md`：分階段實作計畫
 - `backend/app/agents/base.py::_call_provider`：多 provider dispatch（將被 model_adapter 包裝）
 - `backend/app/agents/triz_solver.py::_persist_layered_solution`：2026-04-15 新增的 Supabase upsert（將搬入 orchestrator）
 - `backend/app/core/gate_registry.py`、`core/evaluator_registry.py`：既有 registry pattern，本 harness 沿用

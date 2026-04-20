@@ -14,8 +14,8 @@
 ## 模組: `AnalystAgent`
 
 **原始檔**: `backend/app/agents/analyst.py`
-**對應架構文件**: [`01-define/E3--architecture-and-design.md` Appendix A (Forward Subsystem Discovery) + §11 Analyst Agent](../../../01-define/E3--architecture-and-design.md#appendix-a-forward-subsystem-discovery-architecture)
-**對應 BDD Feature**: [`docs/02-design/E5x--bdd-scenarios.md` §Feature Brief / Socratic / Anti-Anchor](../../E5x--bdd-scenarios.md)
+**對應架構文件**: [`current/architecture.md` Appendix A (Forward Subsystem Discovery) + §11 Analyst Agent](../../../current/architecture.md#appendix-a-forward-subsystem-discovery-architecture)
+**對應 BDD Feature**: [`docs/current/bdd-scenarios.md` §Feature Brief / Socratic / Anti-Anchor](../../bdd-scenarios.md)
 **對應 Prompt**: `backend/app/prompts/analyst.py`
 **對應 API**:
 - `POST /analyst/extract-brief`, `POST /analyst/rewrite-mission`
@@ -30,7 +30,7 @@
 
 ## 職責
 
-Analyst Agent 是 Discover/Define 階段的主要 LLM actor，負責把自然語言 Brief 轉成結構化的約束 / KPI / 假設 / 矛盾，並驅動蘇格拉底問答、矛盾形式化（TC-only，依 [ADR-007](../../../01-define/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)）、TC → multi-PC drill-down、TC → SF 派生（Create 階段入口用）、CLD 因果圖、Anti-Anchor 反向路徑、未知因子探索。所有方法共用 `ANALYST_SYSTEM` prompt 與 `call_llm_json` JSON-mode LLM call；產生結構化資料均經 Pydantic schema（`app.models.schemas`）驗證。
+Analyst Agent 是 Discover/Define 階段的主要 LLM actor，負責把自然語言 Brief 轉成結構化的約束 / KPI / 假設 / 矛盾，並驅動蘇格拉底問答、矛盾形式化（TC-only，依 [ADR-007](../../../current/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)）、TC → multi-PC drill-down、TC → SF 派生（Create 階段入口用）、CLD 因果圖、Anti-Anchor 反向路徑、未知因子探索。所有方法共用 `ANALYST_SYSTEM` prompt 與 `call_llm_json` JSON-mode LLM call；產生結構化資料均經 Pydantic schema（`app.models.schemas`）驗證。
 
 ---
 
@@ -53,7 +53,7 @@ Analyst Agent 是 Discover/Define 階段的主要 LLM actor，負責把自然語
 
 ### 規格 2: `formalize_contradiction(req: ContradictionFormalizeRequest) -> ContradictionFormalizeResponse`
 
-**描述**: 依 [ADR-007](../../../01-define/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)，把一條自然語言矛盾形式化為 TRIZ **TC**（工程矛盾，對應 39 參數）；若 LLM 無法映射到兩個 `improving/worsening_param`，**拒絕**並回傳 `type=null + rationale`（不再 downgrade 至 PC/SF）。PC/SF 於 Create 階段由 `solve_triz_layered` 入口派生。
+**描述**: 依 [ADR-007](../../../current/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)，把一條自然語言矛盾形式化為 TRIZ **TC**（工程矛盾，對應 39 參數）；若 LLM 無法映射到兩個 `improving/worsening_param`，**拒絕**並回傳 `type=null + rationale`（不再 downgrade 至 PC/SF）。PC/SF 於 Create 階段由 `solve_triz_layered` 入口派生。
 
 **契約式設計 (DbC)**:
 * **前置條件**:
@@ -73,7 +73,7 @@ Analyst Agent 是 Discover/Define 階段的主要 LLM actor，負責把自然語
 
 ### 規格 2a: `derive_su_field_from_tc(req: TrizLookupRequest) -> SuFieldModel | None`
 
-**描述**: 依 [ADR-007](../../../01-define/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)，於 `solve_triz_layered` 入口以 TC（含 `improving_param` / `worsening_param` / `engineering_statement`）派生 L3 用的 Substance-Field 模型（S1 / S2 / F）。失敗時回 `None` 並 log warning，L3 降級；L1/L2 不受影響。
+**描述**: 依 [ADR-007](../../../current/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)，於 `solve_triz_layered` 入口以 TC（含 `improving_param` / `worsening_param` / `engineering_statement`）派生 L3 用的 Substance-Field 模型（S1 / S2 / F）。失敗時回 `None` 並 log warning，L3 降級；L1/L2 不受影響。
 
 **契約式設計 (DbC)**:
 * **前置條件**:

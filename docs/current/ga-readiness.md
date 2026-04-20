@@ -14,16 +14,16 @@
 
 ## §1 進入條件 / Entry Criteria
 
-- [ ] **GR7 Pass** 且所有 condition 已 close（見 [GR7](../03-develop/GR7--integration.md) §7）
-- [ ] TR8（安全）+ TR9（部署）gate 已通過（對應 [E8](E8--security-and-readiness-checklists.md) + [E9](E9--deployment-and-operations-guide.md)）
-- [ ] 產品負責人最終驗收 PRD scope（[E1](../00-discover/E1--project-brief-and-prd.md)）簽核
-- [ ] 使用者文檔 v1.0 就緒（[E9x user manual](E9x--user-manual-v0.1.md)）
+- [ ] **GR7 Pass** 且所有 condition 已 close（見 [GR7](../current/integration.md) §7）
+- [ ] TR8（安全）+ TR9（部署）gate 已通過（對應 [E8](security-checklist.md) + [E9](deployment-guide.md)）
+- [ ] 產品負責人最終驗收 PRD scope（[E1](../current/project-brief-and-prd.md)）簽核
+- [ ] 使用者文檔 v1.0 就緒（[E9x user manual](user-manual.md)）
 
 ---
 
 ## §2 Security Signoff（對應 E8 §F AI-01..AI-15）
 
-依 [E8 §F 行動項表](E8--security-and-readiness-checklists.md)；每條確認 Done / 有 Waiver（標 Risk 級別）。
+依 [E8 §F 行動項表](security-checklist.md)；每條確認 Done / 有 Waiver（標 Risk 級別）。
 
 - [ ] **AI-01** Privacy Policy / ToS 撰寫 完成（P0）
 - [ ] **AI-02** Anthropic DPA 審查 完成（P0）
@@ -41,13 +41,13 @@
 - [ ] **AI-14** Supabase RLS 跨租戶測試覆蓋 完成（P0）
 - [ ] **AI-15** Secrets Manager（Vault / AWS SM）遷移 完成（P2）
 
-> P0 未全 close = 強制 Fail。P1/P2 可帶 Waiver 上線但需記錄至 [E8 §G](E8--security-and-readiness-checklists.md)。
+> P0 未全 close = 強制 Fail。P1/P2 可帶 Waiver 上線但需記錄至 [E8 §G](security-checklist.md)。
 
 ---
 
 ## §3 Deployment Readiness
 
-參考 [E9 部署與運維指南](E9--deployment-and-operations-guide.md)。
+參考 [E9 部署與運維指南](deployment-guide.md)。
 
 - [ ] **E9 §CI/CD** build/test/deploy 三階段 YAML 生產環境 pass
 - [ ] **部署策略**（Blue-Green / Rolling / Canary 擇一）演練完成且文件化
@@ -87,7 +87,7 @@
 
 ## §6 User Documentation
 
-- [ ] [E9x--user-manual-v0.1](E9x--user-manual-v0.1.md) 升級為 v1.0
+- [ ] [user-manual](user-manual.md) 升級為 v1.0
 - [ ] Quick start（getting started）章節完整
 - [ ] 主要功能（TRIZ drill-down / Anti-Anchor / Pre-CAD）使用手冊含截圖
 - [ ] 常見錯誤 / FAQ 章節就緒
@@ -101,7 +101,7 @@
 - [ ] **Privacy Policy** 發佈且使用者同意流程上線（AI-01）
 - [ ] **Terms of Service** 發佈且使用者同意流程上線（AI-01）
 - [ ] **Anthropic DPA** 已簽署（AI-02）
-- [ ] **GDPR 適用性評估** 完成（見 [E8 §E](E8--security-and-readiness-checklists.md)）
+- [ ] **GDPR 適用性評估** 完成（見 [E8 §E](security-checklist.md)）
   - [ ] 使用者刪除權（AI-13）
   - [ ] 資料保留策略 文件化
   - [ ] DSAR（資料主體存取請求）流程就緒

@@ -8,7 +8,7 @@
 **審核者 (Reviewers):** `Backend Lead, Frontend Lead`
 **狀態 (Status):** `Active`
 **對應 VibeCoding 模板:** `10_class_relationships_template.md`
-**相關設計文檔:** [`01-define/E3--architecture-and-design.md`](../../01-define/E3--architecture-and-design.md) · [`E5--api-design-specification.md`](../E5--api-design-specification.md) · [`E5x--file-dependencies.md`](E5x--file-dependencies.md)
+**相關設計文檔:** [`current/architecture.md`](../../current/architecture.md) · [`api-spec.md`](../api-spec.md) · [`file-dependencies.md`](file-dependencies.md)
 
 ---
 
@@ -285,7 +285,7 @@ classDiagram
 - **外部基礎設施**：Supabase Postgres（含 RLS）、Anthropic API、OpenAI API。
 - **NFR**：結構化日誌 (`core/logging.py`)、`/healthz`（TBD — 未確認端點名）、metrics (`observability/metrics.py`)。
 
-> 技術權衡如有重大變更，新增 ADR 於 `docs/01-define/adrs/`。
+> 技術權衡如有重大變更，新增 ADR 於 `docs/current/adrs/`。
 
 ---
 

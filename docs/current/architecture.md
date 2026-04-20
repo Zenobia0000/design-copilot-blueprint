@@ -55,26 +55,26 @@ supersedes: E3 v1.4 (2026-03-26)
 
 **Out of Scope**
 
-- 詳細 API Spec（見 `docs/02-design/E5--api-design-specification.md`）
+- 詳細 API Spec（見 `docs/current/api-spec.md`）
 - 完整 ERD（見 E4 ERD — TBD owner TBD by 2026-Q2 TBD，暫以 Supabase migrations 001-010 + `backend/app/models/schemas.py` 為事實來源）
-- Module-level 程式結構（見 `docs/02-design/specs/modules/`）
-- 使用者介面細節（見 `docs/02-design/E5x--frontend-architecture.md`）
+- Module-level 程式結構（見 `docs/current/specs/modules/`）
+- 使用者介面細節（見 `docs/current/frontend-architecture.md`）
 
 ### 1.3 相關文件
 
 | 類別 | 文件 |
 |------|------|
-| 上游輸入 | `docs/00-discover/E1--project-brief-and-prd.md`（需求來源）、`docs/00-discover/E1x--assumption-risk-register.md` |
-| 決策紀錄 | `docs/01-define/adrs/ADR-001..005` |
-| 下游展開 | `docs/02-design/E5--api-design-specification.md`、`docs/02-design/E5x--frontend-architecture.md` |
-| 交付文件 | `docs/04-deliver/E9--deployment-and-operations-guide.md`、`docs/04-deliver/E8--security-and-readiness-checklists.md` |
-| 計劃文件 | `docs/01-define/E3x--wbs-development-plan.md`、`E3x--wbs-development-plan-addendum.md` |
+| 上游輸入 | `docs/current/project-brief-and-prd.md`（需求來源）、`docs/reference/assumption-risk-register.md` |
+| 決策紀錄 | `docs/current/adrs/ADR-001..005` |
+| 下游展開 | `docs/current/api-spec.md`、`docs/current/frontend-architecture.md` |
+| 交付文件 | `docs/current/deployment-guide.md`、`docs/current/security-checklist.md` |
+| 計劃文件 | `docs/archive/wbs-v1-workstream-organization.md`、`wbs-addendum-d-to-h.md` |
 
 ---
 
 ## §2 需求摘要 (Requirements Summary)
 
-> 需求來源：`docs/00-discover/E1--project-brief-and-prd.md` v3.0（2026-04-13）。以下為架構相關摘要，完整內容以 E1 為準。
+> 需求來源：`docs/current/project-brief-and-prd.md` v3.0（2026-04-13）。以下為架構相關摘要，完整內容以 E1 為準。
 
 ### 2.1 Customer Promise
 
@@ -339,14 +339,14 @@ C4Component
 | RLS 策略 | 27 張表皆有 tenant/owner-based RLS（`supabase/migrations/002_rls_policies.sql`） | ADR-001 |
 | Schema 遷移 | Supabase migrations 000-010，僅 forward-migration | ADR-001 |
 | 業務規則強制 | DB BEFORE UPDATE trigger（phase 轉換）+ `check_gate(project_id, gate_id)` RPC | ADR-002 |
-| 資料保留期 | TBD — Legal/Privacy Owner TBD by 2026-Q2 TBD（見 `docs/00-discover/E1x--privacy-compliance-seed.md`） | — |
+| 資料保留期 | TBD — Legal/Privacy Owner TBD by 2026-Q2 TBD（見 `docs/reference/privacy-compliance-seed.md`） | — |
 | 備份 | Supabase 自動 Point-in-Time Recovery（Pro plan） | TBD — SRE Owner TBD by Release TBD |
 
 ---
 
 ## §6 部署與基礎設施架構
 
-> 本節為概述；完整部署/運維程序見 `docs/04-deliver/E9--deployment-and-operations-guide.md`。
+> 本節為概述；完整部署/運維程序見 `docs/current/deployment-guide.md`。
 
 ### 6.1 部署拓撲
 
@@ -409,10 +409,10 @@ C4Component
 | 後端權限 | Service-role key 僅伺服器持有、環境變數注入 | ADR-001 |
 | 業務規則強制 | Supabase BEFORE UPDATE trigger + `check_gate` RPC | ADR-002 |
 | LLM Prompt 注入防護 | Pydantic 輸出驗證、系統 prompt 與使用者輸入隔離 | ADR-003 |
-| 敏感資料隱私 | 客戶設計資料隔離 — **TBD — Legal Owner TBD by v1.0 TBD**；見 `E1x--privacy-compliance-seed.md` |
+| 敏感資料隱私 | 客戶設計資料隔離 — **TBD — Legal Owner TBD by v1.0 TBD**；見 `privacy-compliance-seed.md` |
 | 依賴安全性 | Dependabot / pip-audit — **TBD — Security Owner TBD by v1.1 TBD** |
 
-詳見 `docs/04-deliver/E8--security-and-readiness-checklists.md`。
+詳見 `docs/current/security-checklist.md`。
 
 ### 7.3 可觀測性 (Observability)
 
@@ -441,7 +441,7 @@ C4Component
 | 型別 | TS 5.8（frontend）+ Pydantic 2.10（backend）雙端型別安全 |
 | OpenAPI | FastAPI 自動產生 `/docs`；v1.1 前端型別自動同步 — TBD — DevOps Owner TBD by v1.1 TBD |
 | Linting | ESLint 9 + Ruff 0.9 |
-| ADR | `docs/01-define/adrs/ADR-001..005`，架構變更必留 ADR |
+| ADR | `docs/current/adrs/ADR-001..005`，架構變更必留 ADR |
 
 ### 7.6 可測試性 (Testability)
 
@@ -464,7 +464,7 @@ Radix UI 提供 WAI-ARIA 基礎；a11y 審計 — **TBD — UX Owner TBD by v1.1
 
 ## §8 風險與緩解策略
 
-本節整合來自 §11.3（路徑依賴 AI 機制）以及 `docs/00-discover/E1x--assumption-risk-register.md` 的架構相關風險。風險分數 = P × I（1-5）。
+本節整合來自 §11.3（路徑依賴 AI 機制）以及 `docs/reference/assumption-risk-register.md` 的架構相關風險。風險分數 = P × I（1-5）。
 
 ### 8.1 架構與技術風險（Top）
 
@@ -504,13 +504,13 @@ Radix UI 提供 WAI-ARIA 基礎；a11y 審計 — **TBD — UX Owner TBD by v1.1
 | BR-02 | 法規 / IP 風險（PDPA/GDPR） | 租戶隔離架構 + 資料加密 — TBD |
 | BR-05 | Vendor Lock-in on Anthropic | §4.3 抽象 LLM 介面層 |
 
-完整清單見 `docs/00-discover/E1x--assumption-risk-register.md`。
+完整清單見 `docs/reference/assumption-risk-register.md`。
 
 ---
 
 ## §9 架構演進路線圖
 
-> 里程碑來源：`docs/01-define/E3x--wbs-development-plan.md` §6 關鍵里程碑 + ADR-003/005 階段規劃 + ADR-002 P0/P1/P2。
+> 里程碑來源：`docs/archive/wbs-v1-workstream-organization.md` §6 關鍵里程碑 + ADR-003/005 階段規劃 + ADR-002 P0/P1/P2。
 
 ### 9.1 近期里程碑（v1.0 收尾）
 
@@ -590,14 +590,14 @@ Radix UI 提供 WAI-ARIA 基礎；a11y 審計 — **TBD — UX Owner TBD by v1.1
 
 ### 10.4 相關文件清單
 
-- 需求：`docs/00-discover/E1--project-brief-and-prd.md`
-- 風險：`docs/00-discover/E1x--assumption-risk-register.md`
-- 決策：`docs/01-define/adrs/ADR-001..005`
-- 計劃：`docs/01-define/E3x--wbs-development-plan.md`、`E3x--wbs-development-plan-addendum.md`
-- 系統互動：`docs/01-define/E3x--system-interaction-flow.md`
-- 下游 API Spec：`docs/02-design/E5--api-design-specification.md`
-- 部署：`docs/04-deliver/E9--deployment-and-operations-guide.md`
-- 安全：`docs/04-deliver/E8--security-and-readiness-checklists.md`
+- 需求：`docs/current/project-brief-and-prd.md`
+- 風險：`docs/reference/assumption-risk-register.md`
+- 決策：`docs/current/adrs/ADR-001..005`
+- 計劃：`docs/archive/wbs-v1-workstream-organization.md`、`wbs-addendum-d-to-h.md`
+- 系統互動：`docs/current/system-interaction-flow.md`
+- 下游 API Spec：`docs/current/api-spec.md`
+- 部署：`docs/current/deployment-guide.md`
+- 安全：`docs/current/security-checklist.md`
 
 ---
 
@@ -1240,7 +1240,7 @@ orchestrator_state:
 ## Appendix A: Forward Subsystem Discovery Architecture
 
 > **原獨立文件，現為 E3 附錄。**
-> 原檔：docs/01-define/architecture/Forward_Subsystem_Discovery_Architecture.md
+> 原檔：docs/current/architecture/Forward_Subsystem_Discovery_Architecture.md
 > 錨點：`#appendix-a-forward-subsystem-discovery-architecture`
 
 ## 正向分析・子系統定義：系統架構說明書（SA 視角）
@@ -2407,7 +2407,7 @@ flowchart LR
 > 2026-04-15 更新：依 [ADR-007](adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)，Explore 階段限縮為 TC-only；PC/SF 於 Create 階段自 TC 派生。詳見下方「TC-Only Contract（ADR-007）」段。
 
 > **原獨立文件，現為 E3 附錄。**
-> 原檔：docs/01-define/architecture/Forward_TRIZ_Solver_Architecture.md
+> 原檔：docs/current/architecture/Forward_TRIZ_Solver_Architecture.md
 > 錨點：`#appendix-b-forward-triz-solver-architecture`
 
 ### §B.0 TC-Only Contract（ADR-007, 2026-04-15）
@@ -3646,7 +3646,7 @@ flowchart LR
 ## Appendix C: Reverse Anti-Anchor Architecture
 
 > **原獨立文件，現為 E3 附錄。**
-> 原檔：docs/01-define/architecture/Reverse_Anti_Anchor_Architecture.md
+> 原檔：docs/current/architecture/Reverse_Anti_Anchor_Architecture.md
 > 錨點：`#appendix-c-reverse-anti-anchor-architecture`
 
 ## 反向探索・Anti-Anchor：系統架構說明書（SA 視角）
@@ -4516,7 +4516,7 @@ flowchart LR
 ## Appendix D: State Machine
 
 > **原獨立文件，現為 E3 附錄。**
-> 原檔：docs/01-define/E3x--state-machine.md
+> 原檔：docs/current/E3x--state-machine.md
 > 錨點：`#appendix-d-state-machine`
 
 ## RD Design Copilot 整合流程狀態機與 R&R (E2E)
@@ -4861,7 +4861,7 @@ flowchart LR
 ## Appendix E: TRIZ → SCAMPER Flow
 
 > **原獨立文件，現為 E3 附錄。**
-> 原檔：docs/01-define/diagrams/triz-to-scamper-flow.md
+> 原檔：docs/current/diagrams/triz-to-scamper-flow.md
 > 錨點：`#appendix-e-triz-to-scamper-flow`
 
 ## 雙軌分析 → 候選方案決策中心：設計概念與流程圖

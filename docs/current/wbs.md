@@ -8,7 +8,7 @@
 **審核者 (Reviewers):** TL, ARCH, PO, QA Lead, DevOps Lead
 **狀態 (Status):** Approved
 **模板對應:** VibeCoding 16 (WBS Development Plan)
-**取代對象:** [`E3x--wbs-development-plan.md`](./E3x--wbs-development-plan.md) (v1.0，workstream 組織法；保留作歷史追溯)
+**取代對象:** [`wbs-v1-workstream-organization.md`](./wbs-v1-workstream-organization.md) (v1.0，workstream 組織法；保留作歷史追溯)
 
 ---
 
@@ -153,7 +153,7 @@ v1.0 (workstream 組織法 WS-A/B/C) 為**事後回溯型** WBS，追蹤三份 s
 
 ## 3. 詳細任務分解 (Detailed Task Breakdown)
 
-> 任務編號規則：`{模組}.{子模組}.{序號}`；ADR 欄位指向 `docs/01-define/adrs/`。
+> 任務編號規則：`{模組}.{子模組}.{序號}`；ADR 欄位指向 `docs/current/adrs/`。
 > WS 對照欄位對應 v1.0 workstream (WS-A 對齊 / WS-B E2E / WS-C Mock→Live)。
 
 ---
@@ -167,13 +167,13 @@ v1.0 (workstream 組織法 WS-A/B/C) 為**事後回溯型** WBS，追蹤三份 s
 | 1.1.1 | 專案章程制定（Brief + Vision + KPI） | PM / PO | 8 | ✅ | 2025-12-23 | - | - |
 | 1.1.2 | WBS 結構設計（本文件） | PM | 16 | ✅ | 2026-04-15 | 1.1.1 | - |
 | 1.1.3 | 專案時程規劃（16 週 Roadmap） | PM | 8 | ✅ | 2025-12-25 | 1.1.2 | - |
-| 1.1.4 | 風險識別與假設登記 (`E1x--assumption-risk-register.md`) | TL / PO | 12 | ✅ | 2025-12-30 | 1.1.3 | - |
+| 1.1.4 | 風險識別與假設登記 (`assumption-risk-register.md`) | TL / PO | 12 | ✅ | 2025-12-30 | 1.1.3 | - |
 
 #### 1.2 需求分析與文檔 (Discover → Define)
 
 | 任務編號 | 任務名稱 | 負責人 | 工時(h) | 狀態 | 完成日期 | 依賴 | ADR |
 |---------|---------|--------|---------|------|----------|------|-----|
-| 1.2.1 | PRD/SOW 撰寫 (`E2--statement-of-work.md`) | PO | 16 | ✅ | 2026-01-05 | 1.1.1 | - |
+| 1.2.1 | PRD/SOW 撰寫 (`statement-of-work.md`) | PO | 16 | ✅ | 2026-01-05 | 1.1.1 | - |
 | 1.2.2 | 使用者故事與 Persona（RD/PM/QA/Mfg） | PO | 8 | ✅ | 2026-01-07 | 1.2.1 | - |
 | 1.2.3 | 驗收標準（8 Gate + MUST criteria） | PM / PO | 8 | ✅ | 2026-01-10 | 1.2.2 | - |
 | 1.2.4 | 需求變更控制（ADR 流程） | PM | 4 | ✅ | 2026-01-12 | 1.2.3 | ADR-process |
@@ -198,7 +198,7 @@ v1.0 (workstream 組織法 WS-A/B/C) 為**事後回溯型** WBS，追蹤三份 s
 | 任務編號 | 任務名稱 | 負責人 | 工時(h) | 狀態 | 完成日期 | 依賴 | ADR |
 |---------|---------|--------|---------|------|----------|------|-----|
 | 2.1.1 | 技術選型（FastAPI / React 18 / Supabase / Claude Sonnet-4.6） | ARCH | 12 | ✅ | 2026-01-15 | 1.2.1 | ADR-001 |
-| 2.1.2 | 系統架構設計 (`E3--architecture-and-design.md`) | ARCH | 20 | ✅ | 2026-01-20 | 2.1.1 | ADR-001 |
+| 2.1.2 | 系統架構設計 (`architecture.md`) | ARCH | 20 | ✅ | 2026-01-20 | 2.1.1 | ADR-001 |
 | 2.1.3 | 模組化設計（8 Gate 狀態機 + 6 Artifact 生命週期） | ARCH | 16 | ✅ | 2026-01-22 | 2.1.2 | ADR-002 |
 | 2.1.4 | 部署架構（Docker + Lovable + Supabase BaaS） | ARCH / DevOps | 8 | ✅ | 2026-01-25 | 2.1.3 | ADR-004 |
 | 2.1.5 | 擴展性規劃（多 LLM provider 抽象） | ARCH | 8 | ✅ | 2026-03-20 | 2.1.4 | ADR-003 |
@@ -422,11 +422,11 @@ v1.0 (workstream 組織法 WS-A/B/C) 為**事後回溯型** WBS，追蹤三份 s
 
 | 任務編號 | 任務名稱 | 負責人 | 工時(h) | 狀態 | 完成日期 | 依賴 |
 |---------|---------|--------|---------|------|----------|------|
-| 7.1.1 | 架構設計文檔 (`E3--architecture-and-design.md`) | Doc / ARCH | 8 | ✅ | 2026-01-25 | 2.1.2 |
+| 7.1.1 | 架構設計文檔 (`architecture.md`) | Doc / ARCH | 8 | ✅ | 2026-01-25 | 2.1.2 |
 | 7.1.2 | 5 份 ADRs (001–005) | ARCH | 12 | ✅ | 2026-03-13 | 2.1.* |
 | 7.1.3 | API 規格（OpenAPI 自動匯出） | BE / Doc | 4 | ✅ | 2026-02-23 | 3.1.10 |
 | 7.1.4 | 資料庫 schema + ER 圖文檔 | Data / Doc | 4 | ✅ | 2026-02-05 | 2.2.1 |
-| 7.1.5 | 部署指南 (`docs/04-deliver/`) | DevOps / Doc | 4 | ✅ | 2026-03-15 | 6.2.2 |
+| 7.1.5 | 部署指南 (`docs/current/`) | DevOps / Doc | 4 | ✅ | 2026-03-15 | 6.2.2 |
 
 #### 7.2 使用者手冊
 
@@ -609,8 +609,8 @@ v1.0 (workstream 組織法 WS-A/B/C) 為**事後回溯型** WBS，追蹤三份 s
 
 ### 歷史版本
 
-- [`E3x--wbs-development-plan.md`](./E3x--wbs-development-plan.md) — v1.0 Workstream 組織法（WS-A/B/C），保留作交叉驗證用
-- Superseded 獨立 WBS 留於 [`docs/_superseded/`](../_superseded/)
+- [`wbs-v1-workstream-organization.md`](./wbs-v1-workstream-organization.md) — v1.0 Workstream 組織法（WS-A/B/C），保留作交叉驗證用
+- Superseded 獨立 WBS 留於 [`docs/archive/superseded/`](../archive/superseded/)
 
 ---
 

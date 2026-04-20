@@ -32,132 +32,132 @@
 OpenAPI 文件由 FastAPI runtime 自動產出，不再手寫 `openapi.yaml`。
 
 ### 2. Technical Architecture Documentation
-- **E1 Brief & PRD**：[`docs/00-discover/E1--project-brief-and-prd.md`](../00-discover/E1--project-brief-and-prd.md)
-- **E2 SOW + ADRs**：[`docs/01-define/E2--statement-of-work.md`](../01-define/E2--statement-of-work.md) + [`adrs/`](../01-define/adrs/)
-- **E3 Architecture & Design**：[`docs/01-define/E3--architecture-and-design.md`](../01-define/E3--architecture-and-design.md)
-- **E5 System Design Overview**：[`docs/02-design/E5--system-design-overview.md`](../02-design/E5--system-design-overview.md)
-- **ERD / Diagrams**：`docs/01-define/diagrams/`（E4 TBD）
+- **E1 Brief & PRD**：[`docs/current/project-brief-and-prd.md`](../current/project-brief-and-prd.md)
+- **E2 SOW + ADRs**：[`docs/current/statement-of-work.md`](../current/statement-of-work.md) + [`adrs/`](../current/adrs/)
+- **E3 Architecture & Design**：[`docs/current/architecture.md`](../current/architecture.md)
+- **E5 System Design Overview**：[`current/system-design-overview.md`](../current/system-design-overview.md)
+- **ERD / Diagrams**：`docs/current/diagrams/`（E4 TBD）
 
 ### 3. User Documentation
-- **使用者手冊**：[`E9x--user-manual-v0.1.md`](E9x--user-manual-v0.1.md)（v0.1，持續演進）
+- **使用者手冊**：[`user-manual.md`](user-manual.md)（v0.1，持續演進）
 - **Getting Started / Tutorials**：尚未獨立成篇 — TBD by 2026-Q3 TBD
 
 ### 4. Developer Documentation
 - **Setup**：`README.md`（專案根）+ `backend/pyproject.toml` + `package.json`
-- **Code Review / Style**：[`GR6x Code Review Guide`](../03-develop/GR6x--code-review-guide.md)
+- **Code Review / Style**：[`GR6x Code Review Guide`](../current/code-review-guide.md)
 - **Contributing**：TBD — Tech Writer TBD by 2026-Q3 TBD
-- **Troubleshooting**：分散於 `docs/04-deliver/operations/*.md`
+- **Troubleshooting**：分散於 `docs/current/operations/*.md`
 
 ---
 
 ## 📚 本專案文檔清單 (Documentation Inventory)
 
-> 由 `docs/**/*.md` 掃描於 2026-04-15 產出。`_superseded/` 與 `_meeting-minutes/` 內容略。Owner 為 TBD 者皆 `TBD — <owner TBD> by 2026-Q3 TBD`。
+> 由 `docs/**/*.md` 掃描於 2026-04-15 產出。`archive/superseded/` 與 `_meeting-minutes/` 內容略。Owner 為 TBD 者皆 `TBD — <owner TBD> by 2026-Q3 TBD`。
 
 ### Hub & MOC
 
 | 路徑 | 類型 | Owner | 上次審查 |
 |------|------|-------|----------|
 | `docs/README.md` | Hub / Reading Paths | Tech Lead | 2026-04-15 |
-| `docs/00-discover/_MOC.md` | MOC | Product TBD | 2026-04-15 |
-| `docs/01-define/_MOC.md` | MOC | Tech Lead | 2026-04-15 |
-| `docs/02-design/_MOC.md` | MOC | Tech Lead | 2026-04-15 |
-| `docs/03-develop/_MOC.md` | MOC | Tech Lead | 2026-04-15 |
-| `docs/04-deliver/_MOC.md` | MOC | DevOps TBD | 2026-04-15 |
-| `docs/_domain-knowledge/_MOC.md` | MOC | Tech Lead | 2026-04-15 |
+| `docs/README.md` | MOC | Product TBD | 2026-04-15 |
+| `docs/README.md` | MOC | Tech Lead | 2026-04-15 |
+| `docs/README.md` | MOC | Tech Lead | 2026-04-15 |
+| `docs/README.md` | MOC | Tech Lead | 2026-04-15 |
+| `docs/README.md` | MOC | DevOps TBD | 2026-04-15 |
+| `docs/README.md` | MOC | Tech Lead | 2026-04-15 |
 
 ### 00-discover
 
 | 路徑 | 類型 | Owner | 上次審查 |
 |------|------|-------|----------|
-| `docs/00-discover/E1--project-brief-and-prd.md` | Essential | Product | 2026-04-15 |
-| `docs/00-discover/E1x--stakeholder-brief.md` | Supplement | Product TBD | 2026-04-15 |
-| `docs/00-discover/E1x--user-research-synthesis.md` | Supplement | Product TBD | 2026-04-15 |
-| `docs/00-discover/E1x--competitive-landscape.md` | Supplement | Product TBD | 2026-04-15 |
-| `docs/00-discover/E1x--market-sizing.md` | Supplement | Product TBD | 2026-04-15 |
-| `docs/00-discover/E1x--user-journey-map.md` | Supplement | UX TBD | 2026-04-15 |
-| `docs/00-discover/E1x--privacy-compliance-seed.md` | Supplement | Legal TBD | 2026-04-15 |
-| `docs/00-discover/E1x--assumption-risk-register.md` | Supplement | Tech Lead | 2026-04-15 |
-| `docs/00-discover/E3x--first-principles-analysis.md` | Supplement | Tech Lead | 2026-04-15 |
+| `docs/current/project-brief-and-prd.md` | Essential | Product | 2026-04-15 |
+| `docs/reference/stakeholder-brief.md` | Supplement | Product TBD | 2026-04-15 |
+| `docs/reference/user-research-synthesis.md` | Supplement | Product TBD | 2026-04-15 |
+| `docs/reference/competitive-landscape.md` | Supplement | Product TBD | 2026-04-15 |
+| `docs/reference/market-sizing.md` | Supplement | Product TBD | 2026-04-15 |
+| `docs/reference/user-journey-map.md` | Supplement | UX TBD | 2026-04-15 |
+| `docs/reference/privacy-compliance-seed.md` | Supplement | Legal TBD | 2026-04-15 |
+| `docs/reference/assumption-risk-register.md` | Supplement | Tech Lead | 2026-04-15 |
+| `docs/reference/first-principles-analysis.md` | Supplement | Tech Lead | 2026-04-15 |
 
 ### 01-define
 
 | 路徑 | 類型 | Owner | 上次審查 |
 |------|------|-------|----------|
-| `docs/01-define/E2--statement-of-work.md` | Essential | Tech Lead | 2026-04-15 |
-| `docs/01-define/E3--architecture-and-design.md` | Essential | Tech Lead | 2026-04-15 |
-| `docs/01-define/E3x--wbs-development-plan.md` | Supplement | Tech Lead | 2026-04-15 |
-| `docs/01-define/E3x--wbs-development-plan-addendum.md` | Supplement | Tech Lead | 2026-04-15 |
-| `docs/01-define/E3x--system-interaction-flow.md` | Supplement | Backend | 2026-04-15 |
-| `docs/01-define/adrs/ADR-001-baas-first-architecture.md` | ADR | Tech Lead | 2026-04-15 |
-| `docs/01-define/adrs/ADR-002-server-side-business-logic.md` | ADR | Tech Lead | 2026-04-15 |
-| `docs/01-define/adrs/ADR-003-llm-service-hardening.md` | ADR | Backend | 2026-04-15 |
-| `docs/01-define/adrs/ADR-004-qa-devops-infrastructure.md` | ADR | DevOps TBD | 2026-04-15 |
-| `docs/01-define/adrs/ADR-005-scope-expansion.md` | ADR | Tech Lead | 2026-04-15 |
-| `docs/01-define/wbs-workstreams/WS-D--triz-layered-drilldown-development.md` | WBS | Feature Owner | 2026-04-15 |
-| `docs/01-define/wbs-workstreams/WS-E--subsystem-interface-development.md` | WBS | Feature Owner | 2026-04-15 |
-| `docs/01-define/wbs-workstreams/WS-F--tc-to-multipc-decomposition.md` | WBS | Feature Owner | 2026-04-15 |
-| `docs/01-define/wbs-workstreams/WS-G--l3-sf-parallel-check.md` | WBS | Feature Owner | 2026-04-15 |
-| `docs/01-define/wbs-workstreams/WS-H--playwright-e2e-followup.md` | WBS | QA TBD | 2026-04-15 |
+| `docs/current/statement-of-work.md` | Essential | Tech Lead | 2026-04-15 |
+| `docs/current/architecture.md` | Essential | Tech Lead | 2026-04-15 |
+| `docs/archive/wbs-v1-workstream-organization.md` | Supplement | Tech Lead | 2026-04-15 |
+| `docs/archive/wbs-addendum-d-to-h.md` | Supplement | Tech Lead | 2026-04-15 |
+| `docs/current/system-interaction-flow.md` | Supplement | Backend | 2026-04-15 |
+| `docs/current/adrs/ADR-001-baas-first-architecture.md` | ADR | Tech Lead | 2026-04-15 |
+| `docs/current/adrs/ADR-002-server-side-business-logic.md` | ADR | Tech Lead | 2026-04-15 |
+| `docs/current/adrs/ADR-003-llm-service-hardening.md` | ADR | Backend | 2026-04-15 |
+| `docs/current/adrs/ADR-004-qa-devops-infrastructure.md` | ADR | DevOps TBD | 2026-04-15 |
+| `docs/current/adrs/ADR-005-scope-expansion.md` | ADR | Tech Lead | 2026-04-15 |
+| `docs/current/wbs-workstreams/WS-D--triz-layered-drilldown-development.md` | WBS | Feature Owner | 2026-04-15 |
+| `docs/current/wbs-workstreams/WS-E--subsystem-interface-development.md` | WBS | Feature Owner | 2026-04-15 |
+| `docs/current/wbs-workstreams/WS-F--tc-to-multipc-decomposition.md` | WBS | Feature Owner | 2026-04-15 |
+| `docs/current/wbs-workstreams/WS-G--l3-sf-parallel-check.md` | WBS | Feature Owner | 2026-04-15 |
+| `docs/current/wbs-workstreams/WS-H--playwright-e2e-followup.md` | WBS | QA TBD | 2026-04-15 |
 
 ### 02-design
 
 | 路徑 | 類型 | Owner | 上次審查 |
 |------|------|-------|----------|
-| `docs/02-design/E5--api-design-specification.md` | Essential | Backend | 2026-04-15 |
-| `docs/02-design/E5x--system-design-overview.md` | Supplement | Tech Lead | 2026-04-15 |
-| `docs/02-design/E5x--bdd-scenarios.md` | Supplement | QA TBD | 2026-04-15 |
-| `docs/02-design/E5x--project-structure-guide.md` | Supplement | Tech Lead | 2026-04-15 |
-| `docs/02-design/E5x--frontend-architecture.md` | Supplement | Frontend | 2026-04-15 |
-| `docs/02-design/E5x--frontend-information-architecture.md` | Supplement | Frontend | 2026-04-15 |
-| `docs/02-design/E6x--schema-codegen-workflow.md` | Supplement | Backend | 2026-04-15 |
-| `docs/02-design/E7x--e2e-manual-scripts/explore_pc_decomposition.md` | Supplement | QA TBD | 2026-04-15 |
-| `docs/02-design/specs/E5x--file-dependencies.md` | Spec | Tech Lead | 2026-04-15 |
-| `docs/02-design/specs/E5x--class-relationships.md` | Spec | Tech Lead | 2026-04-15 |
-| `docs/02-design/specs/modules/E5x--module-spec-index.md` | Spec | Tech Lead | 2026-04-15 |
-| `docs/02-design/specs/modules/triz-solver.md` | Spec | Backend | 2026-04-15 |
-| `docs/02-design/specs/modules/anti-anchor.md` | Spec | Backend | 2026-04-15 |
-| `docs/02-design/specs/modules/subsystem-decomposer.md` | Spec | Backend | 2026-04-15 |
-| `docs/02-design/specs/explore/E5x--subsystem-persistence-policy.md` | Spec | Backend | 2026-04-15 |
-| `docs/02-design/specs/explore/E5x--tc-to-multipc-type-alignment.md` | Spec | Backend | 2026-04-15 |
-| `docs/02-design/specs/explore/E5x--three-tier-tree-review-checklist.md` | Spec | Tech Lead | 2026-04-15 |
-| `docs/02-design/specs/triz/E5x--triz-layered-drilldown-optimization.md` | Spec | Backend | 2026-04-15 |
-| `docs/02-design/specs/triz/E5x--triz-multi-solution-adoption-strategy.md` | Spec | Backend | 2026-04-15 |
-| `docs/02-design/specs/ux/E5x--create-ux-spec.md` | Spec | UX TBD | 2026-04-15 |
-| `docs/02-design/specs/review-templates/E5x--pre-cad-review-template.md` | Template | Tech Lead | 2026-04-15 |
-| `docs/02-design/specs/review-templates/E5x--must-rulebook-template.md` | Template | Tech Lead | 2026-04-15 |
-| `docs/02-design/specs/review-templates/E5x--evidence-matrix-risk-register-template.md` | Template | Tech Lead | 2026-04-15 |
+| `docs/current/api-spec.md` | Essential | Backend | 2026-04-15 |
+| `docs/current/system-design-overview.md` | Supplement | Tech Lead | 2026-04-15 |
+| `docs/current/bdd-scenarios.md` | Supplement | QA TBD | 2026-04-15 |
+| `docs/current/project-structure-guide.md` | Supplement | Tech Lead | 2026-04-15 |
+| `docs/current/frontend-architecture.md` | Supplement | Frontend | 2026-04-15 |
+| `docs/current/frontend-information-architecture.md` | Supplement | Frontend | 2026-04-15 |
+| `docs/current/schema-codegen-workflow.md` | Supplement | Backend | 2026-04-15 |
+| `docs/current/e2e-manual-scripts/explore_pc_decomposition.md` | Supplement | QA TBD | 2026-04-15 |
+| `docs/current/specs/file-dependencies.md` | Spec | Tech Lead | 2026-04-15 |
+| `docs/current/specs/class-relationships.md` | Spec | Tech Lead | 2026-04-15 |
+| `docs/current/specs/modules/module-spec-index.md` | Spec | Tech Lead | 2026-04-15 |
+| `docs/current/specs/modules/triz-solver.md` | Spec | Backend | 2026-04-15 |
+| `docs/current/specs/modules/anti-anchor.md` | Spec | Backend | 2026-04-15 |
+| `docs/current/specs/modules/subsystem-decomposer.md` | Spec | Backend | 2026-04-15 |
+| `docs/current/specs/explore/subsystem-persistence-policy.md` | Spec | Backend | 2026-04-15 |
+| `docs/current/specs/explore/tc-to-multipc-type-alignment.md` | Spec | Backend | 2026-04-15 |
+| `docs/current/specs/explore/three-tier-tree-review-checklist.md` | Spec | Tech Lead | 2026-04-15 |
+| `docs/current/specs/triz/triz-layered-drilldown-optimization.md` | Spec | Backend | 2026-04-15 |
+| `docs/current/specs/triz/triz-multi-solution-adoption-strategy.md` | Spec | Backend | 2026-04-15 |
+| `docs/current/specs/ux/create-ux-spec.md` | Spec | UX TBD | 2026-04-15 |
+| `docs/current/specs/review-templates/pre-cad-review-template.md` | Template | Tech Lead | 2026-04-15 |
+| `docs/current/specs/review-templates/must-rulebook-template.md` | Template | Tech Lead | 2026-04-15 |
+| `docs/current/specs/review-templates/evidence-matrix-risk-register-template.md` | Template | Tech Lead | 2026-04-15 |
 
 ### 03-develop
 
 | 路徑 | 類型 | Owner | 上次審查 |
 |------|------|-------|----------|
-| `docs/03-develop/GR6x--code-review-guide.md` | Gate Review | Tech Lead | 2026-04-15 |
+| `docs/current/code-review-guide.md` | Gate Review | Tech Lead | 2026-04-15 |
 
 ### 04-deliver
 
 | 路徑 | 類型 | Owner | 上次審查 |
 |------|------|-------|----------|
-| `docs/04-deliver/E8--security-and-readiness-checklists.md` | Essential | Security Lead TBD | 2026-04-15 |
-| `docs/04-deliver/E9--deployment-and-operations-guide.md` | Essential | DevOps TBD | 2026-04-15 |
-| `docs/04-deliver/E9x--documentation-maintenance-guide.md` | Essential | Tech Writer TBD | 2026-04-15 |
-| `docs/04-deliver/E9x--user-manual-v0.1.md` | User Doc | Product / Tech Writer TBD | 2026-04-15 |
-| `docs/04-deliver/operations/TRIZ_Layered_Rollout_Runbook.md` | Runbook | TRIZ Feature Team | 2026-04-15 |
-| `docs/04-deliver/operations/runbook_pc_decomposition.md` | Runbook | Backend Lead | 2026-04-15 |
+| `docs/current/security-checklist.md` | Essential | Security Lead TBD | 2026-04-15 |
+| `docs/current/deployment-guide.md` | Essential | DevOps TBD | 2026-04-15 |
+| `docs/current/documentation-guide.md` | Essential | Tech Writer TBD | 2026-04-15 |
+| `docs/current/user-manual.md` | User Doc | Product / Tech Writer TBD | 2026-04-15 |
+| `docs/current/operations/TRIZ_Layered_Rollout_Runbook.md` | Runbook | TRIZ Feature Team | 2026-04-15 |
+| `docs/current/operations/runbook_pc_decomposition.md` | Runbook | Backend Lead | 2026-04-15 |
 
 ### _domain-knowledge
 
 | 路徑 | 類型 | Owner | 上次審查 |
 |------|------|-------|----------|
-| `docs/_domain-knowledge/SCAMPER_TRIZ.md` | Methodology | Tech Lead | 2026-04-15 |
-| `docs/_domain-knowledge/KT_Robust_決策框架.md` | Methodology | Tech Lead | 2026-04-15 |
-| `docs/_domain-knowledge/E3x--methodology-overview.md` | Methodology | Tech Lead | 2026-04-15 |
-| `docs/_domain-knowledge/VC00--workflow-manual.md` | Methodology | Tech Lead | 2026-04-15 |
-| `docs/_domain-knowledge/VC01--development-workflow-cookbook.md` | Methodology | Tech Lead | 2026-04-15 |
-| `docs/_domain-knowledge/系統規格定義書.md` | Methodology | Tech Lead | 2026-04-15 |
-| `docs/_domain-knowledge/系統性決策流程.md` | Methodology | Tech Lead | 2026-04-15 |
+| `docs/reference/methodology-scamper-triz.md` | Methodology | Tech Lead | 2026-04-15 |
+| `docs/reference/methodology-kt-robust.md` | Methodology | Tech Lead | 2026-04-15 |
+| `docs/reference/methodology-overview.md` | Methodology | Tech Lead | 2026-04-15 |
+| `docs/reference/workflow-manual.md` | Methodology | Tech Lead | 2026-04-15 |
+| `docs/reference/development-workflow-cookbook.md` | Methodology | Tech Lead | 2026-04-15 |
+| `docs/reference/system-spec.md` | Methodology | Tech Lead | 2026-04-15 |
+| `docs/reference/systematic-decision-process.md` | Methodology | Tech Lead | 2026-04-15 |
 
-**總計**：約 60+ 份（不計 `_superseded/`）。Ownership 盤點 TBD — Tech Writer TBD by 2026-Q3 TBD。
+**總計**：約 60+ 份（不計 `archive/superseded/`）。Ownership 盤點 TBD — Tech Writer TBD by 2026-Q3 TBD。
 
 ---
 
@@ -189,15 +189,15 @@ OpenAPI 文件由 FastAPI runtime 自動產出，不再手寫 `openapi.yaml`。
 ```
 docs/
 ├── README.md                    # Hub：TR Gate View + Reading Paths
-├── 00-discover/                 # WHY — E1, E1x（journey, privacy, risk...）
-├── 01-define/                   # HOW — E2 SOW, E3 Architecture, ADRs
-├── 02-design/                   # WHAT TO BUILD — E5, E6x, E7x
-├── 03-develop/                  # DOES CODE WORK — GR6x, migrations
-├── 04-deliver/                  # SHIP & OPERATE — E8, E9, E9x, operations
-├── _domain-knowledge/           # SCAMPER / TRIZ / KT 方法論
+├── current/                 # WHY — E1, E1x（journey, privacy, risk...）
+├── current/                   # HOW — E2 SOW, E3 Architecture, ADRs
+├── current/                   # WHAT TO BUILD — E5, E6x, E7x
+├── current/                  # DOES CODE WORK — GR6x, migrations
+├── current/                  # SHIP & OPERATE — E8, E9, E9x, operations
+├── reference/           # SCAMPER / TRIZ / KT 方法論
 ├── _gap-analysis/
 ├── _meeting-minutes/
-└── _superseded/
+└── archive/superseded/
 ```
 
 每個 Phase 資料夾含 `_MOC.md`（Map of Content）作為入口。
@@ -250,7 +250,7 @@ v1.0 先落地 M1-M4（皆可從 repo 量測，無須外部平台）；M5 於 Mk
 | **Git + Markdown** | 所有文件（docs/**/*.md） | 主要真實來源 |
 | **FastAPI /docs** | API 互動文件 | 自動產生 |
 | **Mermaid** | 架構圖 / 流程圖 | 內嵌於 `.md` |
-| **ADR（Markdown）** | 決策紀錄 | `docs/01-define/adrs/ADR-*.md` |
+| **ADR（Markdown）** | 決策紀錄 | `docs/current/adrs/ADR-*.md` |
 | **_MOC.md** | 各資料夾入口 | 對齊 Zettelkasten 風格 |
 
 ### 工具選型比較（v1.1 決策）
@@ -284,7 +284,7 @@ graph TD
     D --> E[Gate]
 ```
 
-**draw.io** — 複雜架構圖存於 `docs/01-define/diagrams/`。
+**draw.io** — 複雜架構圖存於 `docs/current/diagrams/`。
 
 ---
 
@@ -317,7 +317,7 @@ graph TD
 集中化 CHANGELOG — TBD by 2026-Q3 TBD。
 
 ### ADR Template
-見 [`docs/01-define/adrs/ADR-001-baas-first-architecture.md`](../01-define/adrs/ADR-001-baas-first-architecture.md) 作為參考格式：Status / Date / Deciders / Context / Decision / Consequences / Related。
+見 [`docs/current/adrs/ADR-001-baas-first-architecture.md`](../current/adrs/ADR-001-baas-first-architecture.md) 作為參考格式：Status / Date / Deciders / Context / Decision / Consequences / Related。
 
 ---
 

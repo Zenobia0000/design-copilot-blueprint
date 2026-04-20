@@ -4,9 +4,9 @@
 > **最後更新**：2026-04-15
 > **狀態**：Active（取代散落 specs 的頂層架構）
 > **Gate**：TR4（Design Review）
-> **模板對應**：VibeCoding **06** (API Design Specification) + **12** (Frontend Architecture Specification) 混合精神；12-style 的 IA 指引另見 [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md)
-> **上游**：[`01-define/E3--architecture-and-design.md`](../01-define/E3--architecture-and-design.md)
-> **下游**：[`E6x--schema-codegen-workflow.md`](E6x--schema-codegen-workflow.md)、[`E7x--e2e-manual-scripts/`](E7x--e2e-manual-scripts/)
+> **模板對應**：VibeCoding **06** (API Design Specification) + **12** (Frontend Architecture Specification) 混合精神；12-style 的 IA 指引另見 [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md)
+> **上游**：[`current/architecture.md`](../current/architecture.md)
+> **下游**：[`schema-codegen-workflow.md`](schema-codegen-workflow.md)、[`e2e-manual-scripts/`](e2e-manual-scripts/)
 
 ---
 
@@ -16,16 +16,16 @@
 
 | 目標 | 交付物 | Gate |
 |------|--------|------|
-| 凍結前端 IA（Information Architecture）與使用者流程 | [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md) | TR4 |
-| 凍結後端 API 契約 + schema | 本文件 §3 + [`E6x--schema-codegen-workflow.md`](E6x--schema-codegen-workflow.md) | TR4 |
+| 凍結前端 IA（Information Architecture）與使用者流程 | [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md) | TR4 |
+| 凍結後端 API 契約 + schema | 本文件 §3 + [`schema-codegen-workflow.md`](schema-codegen-workflow.md) | TR4 |
 | 凍結各功能模組的技術規格 | [`specs/triz/`](specs/triz/)、[`specs/explore/`](specs/explore/) | TR4 |
 | 建立 review / QA 模板 | [`specs/review-templates/`](specs/review-templates/) | TR5 |
-| 確保 E2E 可測 | [`E7x--e2e-manual-scripts/`](E7x--e2e-manual-scripts/) | TR5 |
+| 確保 E2E 可測 | [`e2e-manual-scripts/`](e2e-manual-scripts/) | TR5 |
 
 **不在範圍內**（屬於 01-define 或 03-develop）：
 
-- 系統層架構圖 / ADR（→ `01-define/E3--architecture-and-design.md`）
-- WBS 任務分解（→ `01-define/E3x--wbs-development-plan.md` + Addendum）
+- 系統層架構圖 / ADR（→ `current/architecture.md`）
+- WBS 任務分解（→ `archive/wbs-v1-workstream-organization.md` + Addendum）
 - 實作細節與單元測試（→ 03-develop）
 
 ---
@@ -65,7 +65,7 @@
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-完整端點列表與 ADR 決策見 `01-define/E3--architecture-and-design.md` 附錄；本設計階段僅鎖定**契約形狀**與**IA 綁定**。
+完整端點列表與 ADR 決策見 `current/architecture.md` 附錄；本設計階段僅鎖定**契約形狀**與**IA 綁定**。
 
 ---
 
@@ -75,37 +75,37 @@
 
 | Spec | 解決的問題 | 對應前端區塊 | 對應後端端點 |
 |------|-----------|-------------|-------------|
-| [`specs/triz/E5x--triz-layered-drilldown-optimization.md`](specs/triz/E5x--triz-layered-drilldown-optimization.md) | TC/PC/SF 從「互斥分類」改為「分層 drill-down」 | Create Tab ① 區塊 B | `/triz/solve-layered` |
-| [`specs/triz/E5x--triz-multi-solution-adoption-strategy.md`](specs/triz/E5x--triz-multi-solution-adoption-strategy.md) | 多解併行時的合併 / 擇一 / drill-down 決策框架 | Create Tab ① 區塊 C + Tab ③ layered 卡片 | `/triz/phase-b` |
+| [`specs/triz/triz-layered-drilldown-optimization.md`](specs/triz/triz-layered-drilldown-optimization.md) | TC/PC/SF 從「互斥分類」改為「分層 drill-down」 | Create Tab ① 區塊 B | `/triz/solve-layered` |
+| [`specs/triz/triz-multi-solution-adoption-strategy.md`](specs/triz/triz-multi-solution-adoption-strategy.md) | 多解併行時的合併 / 擇一 / drill-down 決策框架 | Create Tab ① 區塊 C + Tab ③ layered 卡片 | `/triz/phase-b` |
 
 ### §3.2 子系統 / Explore 子系統
 
 | Spec | 解決的問題 | 對應前端區塊 | 對應後端端點 |
 |------|-----------|-------------|-------------|
-| [`specs/explore/E5x--tc-to-multipc-type-alignment.md`](specs/explore/E5x--tc-to-multipc-type-alignment.md) | Backend Pydantic ↔ Frontend TS 欄位對照 | 全域 adapter 層 | (型別契約) |
-| [`specs/explore/E5x--subsystem-persistence-policy.md`](specs/explore/E5x--subsystem-persistence-policy.md) | 凍結「誰寫 `subsystems` 表」，防雙寫競態 | Create Tab ② useSubsystemSuggestion | `/scamper/subsystem-suggestions` |
-| [`specs/explore/E5x--three-tier-tree-review-checklist.md`](specs/explore/E5x--three-tier-tree-review-checklist.md) | 三層樹 + 六維契約 PR review 清單 | Create Tab ④ | (review gate) |
+| [`specs/explore/tc-to-multipc-type-alignment.md`](specs/explore/tc-to-multipc-type-alignment.md) | Backend Pydantic ↔ Frontend TS 欄位對照 | 全域 adapter 層 | (型別契約) |
+| [`specs/explore/subsystem-persistence-policy.md`](specs/explore/subsystem-persistence-policy.md) | 凍結「誰寫 `subsystems` 表」，防雙寫競態 | Create Tab ② useSubsystemSuggestion | `/scamper/subsystem-suggestions` |
+| [`specs/explore/three-tier-tree-review-checklist.md`](specs/explore/three-tier-tree-review-checklist.md) | 三層樹 + 六維契約 PR review 清單 | Create Tab ④ | (review gate) |
 
 ### §3.3 UX / IA
 
 | Spec | 解決的問題 |
 |------|-----------|
-| [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md) | Create 頁面完整 UX 規格（Tab ①–④、區塊 A/B/C、v8.1 Phase A 退役） |
+| [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md) | Create 頁面完整 UX 規格（Tab ①–④、區塊 A/B/C、v8.1 Phase A 退役） |
 
 ### §3.4 Review Templates
 
 | Spec | 觸發階段 |
 |------|---------|
-| [`specs/review-templates/E5x--must-rulebook-template.md`](specs/review-templates/E5x--must-rulebook-template.md) | Step 5e / Gate C (CAD) |
-| [`specs/review-templates/E5x--pre-cad-review-template.md`](specs/review-templates/E5x--pre-cad-review-template.md) | Gate P (Pre-CAD) |
-| [`specs/review-templates/E5x--evidence-matrix-risk-register-template.md`](specs/review-templates/E5x--evidence-matrix-risk-register-template.md) | Step 6 / 6e / 7 (KT) |
+| [`specs/review-templates/must-rulebook-template.md`](specs/review-templates/must-rulebook-template.md) | Step 5e / Gate C (CAD) |
+| [`specs/review-templates/pre-cad-review-template.md`](specs/review-templates/pre-cad-review-template.md) | Gate P (Pre-CAD) |
+| [`specs/review-templates/evidence-matrix-risk-register-template.md`](specs/review-templates/evidence-matrix-risk-register-template.md) | Step 6 / 6e / 7 (KT) |
 
 ### §3.5 Workflow 基建
 
 | Spec | 範疇 |
 |------|------|
-| [`E6x--schema-codegen-workflow.md`](E6x--schema-codegen-workflow.md) | Pydantic → TS 自動同步 (pydantic2ts) |
-| [`E7x--e2e-manual-scripts/`](E7x--e2e-manual-scripts/) | 手測腳本（Gate 1.1 → PG3） |
+| [`schema-codegen-workflow.md`](schema-codegen-workflow.md) | Pydantic → TS 自動同步 (pydantic2ts) |
+| [`e2e-manual-scripts/`](e2e-manual-scripts/) | 手測腳本（Gate 1.1 → PG3） |
 
 ---
 
@@ -113,15 +113,15 @@
 
 | E3 架構單元 (01-define) | 本階段設計交付物 |
 |------------------------|----------------|
-| §Appendix A — SA 容器圖 | §2 IA↔API 對應 + `specs/ux/E5x--create-ux-spec.md` |
-| §Appendix B — 資料模型 | `E6x--schema-codegen-workflow.md` + `specs/explore/E5x--tc-to-multipc-type-alignment.md` |
-| §Appendix C — UC1–UC7 | `specs/explore/E5x--subsystem-persistence-policy.md` + `E7x--e2e-manual-scripts/` |
+| §Appendix A — SA 容器圖 | §2 IA↔API 對應 + `specs/ux/create-ux-spec.md` |
+| §Appendix B — 資料模型 | `schema-codegen-workflow.md` + `specs/explore/tc-to-multipc-type-alignment.md` |
+| §Appendix C — UC1–UC7 | `specs/explore/subsystem-persistence-policy.md` + `e2e-manual-scripts/` |
 | §Appendix D — TRIZ Solver | `specs/triz/*` |
-| §Appendix E — Subsystem Discovery | `specs/explore/*` + `specs/ux/E5x--create-ux-spec.md` Tab ② |
+| §Appendix E — Subsystem Discovery | `specs/explore/*` + `specs/ux/create-ux-spec.md` Tab ② |
 
 對應的 **WBS 任務分解** 已歸檔至 DEFINE：
-- 主軸 (release): [`01-define/E3x--wbs-development-plan.md`](../01-define/E3x--wbs-development-plan.md)
-- 功能軸 (feature): [`01-define/E3x--wbs-development-plan-addendum.md`](../01-define/E3x--wbs-development-plan-addendum.md) → WS-D..H
+- 主軸 (release): [`archive/wbs-v1-workstream-organization.md`](../archive/wbs-v1-workstream-organization.md)
+- 功能軸 (feature): [`archive/wbs-addendum-d-to-h.md`](../archive/wbs-addendum-d-to-h.md) → WS-D..H
 
 ---
 
@@ -129,10 +129,10 @@
 
 ### §5.1 必要條件 (Blocker)
 
-- [x] 所有 Create Tab 的 IA 已凍結於 `specs/ux/E5x--create-ux-spec.md` (v8.1 Phase A 退役後)
-- [x] TRIZ 分層 drill-down 架構凍結於 `specs/triz/E5x--triz-layered-drilldown-optimization.md` v1.0
-- [x] 多解採納策略凍結於 `specs/triz/E5x--triz-multi-solution-adoption-strategy.md` v1.1 (M1–M6)
-- [x] 子系統持久化邊界凍結於 `specs/explore/E5x--subsystem-persistence-policy.md`
+- [x] 所有 Create Tab 的 IA 已凍結於 `specs/ux/create-ux-spec.md` (v8.1 Phase A 退役後)
+- [x] TRIZ 分層 drill-down 架構凍結於 `specs/triz/triz-layered-drilldown-optimization.md` v1.0
+- [x] 多解採納策略凍結於 `specs/triz/triz-multi-solution-adoption-strategy.md` v1.1 (M1–M6)
+- [x] 子系統持久化邊界凍結於 `specs/explore/subsystem-persistence-policy.md`
 - [x] 型別對照表 (BE ↔ FE) 更新至 2026-04-09 版
 - [x] Review Checklist (三層樹 + 六維) 可逐項勾選
 - [x] MUST / Pre-CAD / Evidence 模板齊備
@@ -147,7 +147,7 @@
 ### §5.3 TR5 進入條件（Design → Develop 橋接）
 
 - 03-develop 的模組實作必須回引本文件某一 spec
-- 任何偏離 spec 的實作 → 開 ADR 於 `01-define/adrs/`，並回頭更新本 §3 導航表
+- 任何偏離 spec 的實作 → 開 ADR 於 `current/adrs/`，並回頭更新本 §3 導航表
 
 ---
 
@@ -158,8 +158,8 @@
 | **06** API Design Specification | 本文件 §2 + §3 + E3 §Appendix B | Partial (詳細端點表在 E3) |
 | **07** Module Specification & Tests | `specs/triz/*` + `specs/explore/*` + Vitest suites | Active |
 | **08** Project Structure Guide | 本文件 §3 導航表 | Active |
-| **12** Frontend Architecture Specification | `specs/ux/E5x--create-ux-spec.md` + §2 | Active |
-| **17** Frontend Information Architecture | `specs/ux/E5x--create-ux-spec.md` Tab 結構 | Active |
+| **12** Frontend Architecture Specification | `specs/ux/create-ux-spec.md` + §2 | Active |
+| **17** Frontend Information Architecture | `specs/ux/create-ux-spec.md` Tab 結構 | Active |
 
 ---
 

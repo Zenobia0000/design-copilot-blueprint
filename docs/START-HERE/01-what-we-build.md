@@ -42,5 +42,5 @@ RD 工程師在專案第 1 週做的架構決策，影響最終 70% 的成本。
 
 ## 想了解更多
 
-- **完整 PRD**：[00-discover/E1--project-brief-and-prd.md](../00-discover/E1--project-brief-and-prd.md)
+- **完整 PRD**：[current/project-brief-and-prd.md](../current/project-brief-and-prd.md)
 - **下一步**：[02-how-it-works.md](02-how-it-works.md) 看系統怎麼運作

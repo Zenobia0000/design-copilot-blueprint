@@ -85,8 +85,8 @@
 | Statista — CAD/CAE Market Size | TAM 快速參考 | [TBD — 待查] |
 | Bureau of Labor Statistics — Engineers Employment | 工程師人數基準 | [TBD — 待查] |
 | 經濟部工業局 — 台灣製造業統計 | SOM 本地市場 | [TBD — 待查] |
-| 客戶訪談 (E1x--user-research-synthesis.md) | 定價敏感度、付費意願 | [TBD — 待執行] |
-| 競品定價 (E1x--competitive-landscape.md) | 定價參考 | [TBD — 待補齊] |
+| 客戶訪談 (user-research-synthesis.md) | 定價敏感度、付費意願 | [TBD — 待執行] |
+| 競品定價 (competitive-landscape.md) | 定價參考 | [TBD — 待補齊] |
 
 ---
 

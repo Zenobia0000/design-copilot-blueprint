@@ -53,11 +53,11 @@ design-copilot-blueprint/
 │   ├── lib/, utils/, contexts/, config/
 │   └── main.tsx, App.tsx
 ├── docs/                             # 5D 框架文檔
-│   ├── 00-discover/
-│   ├── 01-define/ (+ adrs/)
-│   ├── 02-design/ (+ specs/)
-│   ├── 03-develop/  (TBD)
-│   └── 04-deliver/  (TBD)
+│   ├── current/
+│   ├── current/ (+ adrs/)
+│   ├── current/ (+ specs/)
+│   ├── current/  (TBD)
+│   └── current/  (TBD)
 ├── rd_assistant_design_system/       # 知識庫 / 模板 / TRIZ KB
 │   ├── VibeCoding_Workflow_Templates/
 │   └── triz_knowledge_base/
@@ -132,25 +132,25 @@ src/
 
 ```plaintext
 docs/
-├── 00-discover/              # E0/E1/E2 痛點、需求、PRD
-├── 01-define/                # E3 架構 + ADR + WBS
+├── current/              # E0/E1/E2 痛點、需求、PRD
+├── current/                # E3 架構 + ADR + WBS
 │   └── adrs/ADR-001..ADR-005
-├── 02-design/                # 本階段（TR4–TR5）
-│   ├── E5--api-design-specification.md
-│   ├── E5x--system-design-overview.md
-│   ├── E5x--bdd-scenarios.md
-│   ├── E5x--frontend-architecture.md
-│   ├── E5x--frontend-information-architecture.md
-│   ├── E5x--project-structure-guide.md (本檔)
-│   ├── E6x--schema-codegen-workflow.md
-│   ├── E7x--e2e-manual-scripts/
+├── current/                # 本階段（TR4–TR5）
+│   ├── api-spec.md
+│   ├── system-design-overview.md
+│   ├── bdd-scenarios.md
+│   ├── frontend-architecture.md
+│   ├── frontend-information-architecture.md
+│   ├── project-structure-guide.md (本檔)
+│   ├── schema-codegen-workflow.md
+│   ├── e2e-manual-scripts/
 │   └── specs/
 │       ├── ux/, triz/, explore/, review-templates/
 │       ├── modules/         # 模組規格 index + pilots
-│       ├── E5x--file-dependencies.md
-│       └── E5x--class-relationships.md
-├── 03-develop/               # TBD (TR5–TR7)
-└── 04-deliver/               # TBD (TR8+)
+│       ├── file-dependencies.md
+│       └── class-relationships.md
+├── current/               # TBD (TR5–TR7)
+└── current/               # TBD (TR8+)
 ```
 
 ### 4.4 `rd_assistant_design_system/` — 知識庫
@@ -173,12 +173,12 @@ docs/
 | React 元件 | `PascalCase.tsx` | `LayeredTrizPanel.tsx` |
 | React hook | `useCamelCase.ts` | `useLayeredTrizSolve.ts` |
 | Markdown | `kebab-case.md` | `pre-cad-review-template.md` |
-| docs 前綴 | `E{n}[x]--<slug>.md`；`x` = 衛星文 | `E5x--bdd-scenarios.md` |
+| docs 前綴 | `E{n}[x]--<slug>.md`；`x` = 衛星文 | `bdd-scenarios.md` |
 | ADR | `ADR-{NNN}-<slug>.md` | `ADR-003-schema-codegen.md` |
 
 ## 6. 演進原則
 
-- 任何頂層目錄新增/重組 → 必須新 ADR（於 `docs/01-define/adrs/`）並更新本檔 §3。
-- `backend/app/agents/` 新 agent → 同步在 [`specs/modules/E5x--module-spec-index.md`](specs/modules/E5x--module-spec-index.md) 追加一列。
-- `src/pages/` 新頁面 → 同步更新 [`E5x--frontend-information-architecture.md`](E5x--frontend-information-architecture.md) 網站地圖。
+- 任何頂層目錄新增/重組 → 必須新 ADR（於 `docs/current/adrs/`）並更新本檔 §3。
+- `backend/app/agents/` 新 agent → 同步在 [`specs/modules/module-spec-index.md`](specs/modules/module-spec-index.md) 追加一列。
+- `src/pages/` 新頁面 → 同步更新 [`frontend-information-architecture.md`](frontend-information-architecture.md) 網站地圖。
 - 結構一致性 > 完美；優先保持可預測，其次才是最佳實踐細節。

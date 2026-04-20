@@ -1,9 +1,9 @@
 # E3x — 目標狀態系統互動流程 (Target-State System Interaction Flow)
 
 > **版本**: v1.0 | **日期**: 2026-04-15
-> **定位**: 本文檔是 [E3 架構](E3--architecture-and-design.md) 的 **user-facing 視角**，對照 [00-discover/E1x--user-journey-map](../00-discover/E1x--user-journey-map.md)（現狀痛點）描繪 **設計後的目標體驗流**。
+> **定位**: 本文檔是 [E3 架構](architecture.md) 的 **user-facing 視角**，對照 [reference/user-journey-map](../reference/user-journey-map.md)（現狀痛點）描繪 **設計後的目標體驗流**。
 > **範疇**: 從使用者動作 → 跨子系統互動 → State Machine 狀態轉換的 end-to-end 任務流程。
-> **來源**: 從 [E1 PRD §2.4 Day-in-the-Life](../00-discover/E1--project-brief-and-prd.md) 與 [E3 Appendix A-E](E3--architecture-and-design.md#appendix架構細節整合) 推導，不引入新流程設計。
+> **來源**: 從 [E1 PRD §2.4 Day-in-the-Life](../current/project-brief-and-prd.md) 與 [E3 Appendix A-E](architecture.md#appendix架構細節整合) 推導，不引入新流程設計。
 
 ---
 
@@ -11,10 +11,10 @@
 
 | 現有文件 | 視角 | 回答的問題 |
 |---------|------|-----------|
-| `00-discover/E1x--user-journey-map` | **現狀痛點** | 使用者今天怎麼痛苦？ |
-| `01-define/E3--architecture-and-design` Appendix A-E | **SA 架構** | 系統內部如何運作？（子系統、Container、Component） |
-| `01-define/E3--architecture-and-design` Appendix D State Machine | **流程狀態機** | Artifact 如何流轉？ |
-| `02-design/specs/create-ux-spec` | **UI 規格** | 單一頁面長什麼樣？ |
+| `reference/user-journey-map` | **現狀痛點** | 使用者今天怎麼痛苦？ |
+| `current/architecture` Appendix A-E | **SA 架構** | 系統內部如何運作？（子系統、Container、Component） |
+| `current/architecture` Appendix D State Machine | **流程狀態機** | Artifact 如何流轉？ |
+| `current/specs/create-ux-spec` | **UI 規格** | 單一頁面長什麼樣？ |
 | **本文件 (E3x)** | **目標使用者流** | 使用者在設計後系統上**怎麼走完一個任務**？跨了哪些子系統？觸發哪些狀態？ |
 
 **缺口補齊**：E3 附錄描述「系統本身怎麼設計」，本文件描述「使用者如何使用設計後的系統」，連接 WHY（痛點）與 HOW（架構）。
@@ -223,15 +223,15 @@ flowchart TD
 |------|-----------|-------------------|-----------|------------------|--------------|
 | 1 | 上傳 Brief 與素材 | — | Knowledge + Analyst | Constraint: — → Draft → Reviewed | E3 §Tools |
 | 2 | 參與蘇格拉底問答 | — | Analyst | Contradiction: Draft → Reviewed | E3 §4.1 主序列圖 |
-| 3 | 校準 TRIZ 矛盾句 | Forward TRIZ Solver | TRIZ Solver + Analyst | Contradiction: Reviewed → Verified | [Appendix B](E3--architecture-and-design.md#appendix-b-forward-triz-solver-architecture) |
+| 3 | 校準 TRIZ 矛盾句 | Forward TRIZ Solver | TRIZ Solver + Analyst | Contradiction: Reviewed → Verified | [Appendix B](architecture.md#appendix-b-forward-triz-solver-architecture) |
 | 4 | 填寫假設台帳 | — | Analyst + Knowledge | Assumption: Reviewed → Verified | E3 §5.2 |
-| 5-0 | 啟動 Anti-Anchor | Reverse Anti-Anchor | Analyst + Knowledge | Route: — → generated → promoted_candidate | [Appendix C](E3--architecture-and-design.md#appendix-c-reverse-anti-anchor-architecture) |
-| 5a | 啟動 TRIZ 三路徑 | Forward TRIZ | TRIZ Solver | LayeredTrizSolution: — → generated | [Appendix B](E3--architecture-and-design.md#appendix-b-forward-triz-solver-architecture) |
-| 5b | 定義子系統 | Forward Subsystem Discovery | Analyst | Subsystem: — → Draft (3-level) | [Appendix A](E3--architecture-and-design.md#appendix-a-forward-subsystem-discovery-architecture) |
+| 5-0 | 啟動 Anti-Anchor | Reverse Anti-Anchor | Analyst + Knowledge | Route: — → generated → promoted_candidate | [Appendix C](architecture.md#appendix-c-reverse-anti-anchor-architecture) |
+| 5a | 啟動 TRIZ 三路徑 | Forward TRIZ | TRIZ Solver | LayeredTrizSolution: — → generated | [Appendix B](architecture.md#appendix-b-forward-triz-solver-architecture) |
+| 5b | 定義子系統 | Forward Subsystem Discovery | Analyst | Subsystem: — → Draft (3-level) | [Appendix A](architecture.md#appendix-a-forward-subsystem-discovery-architecture) |
 | 5c | SCAMPER 變形 | Forward Subsystem | TRIZ Solver + Knowledge | SCAMPER Candidate: — → generated | E3 Appendix E |
-| 5d | Decision Hub 採納 | 決策中心 | Evaluator | SolutionCandidate: — → adopted | [Appendix E](E3--architecture-and-design.md#appendix-e-triz--scamper-flow) |
+| 5d | Decision Hub 採納 | 決策中心 | Evaluator | SolutionCandidate: — → adopted | [Appendix E](architecture.md#appendix-e-triz--scamper-flow) |
 | 5e | MUST 快篩 | — | Evaluator | Concept Route: Draft → Reviewed | E3 §2.2 |
-| P | Pre-CAD 審查 | — | Evaluator + Human | Concept Route: Reviewed → Verified；**Phase II → III** | [Appendix D](E3--architecture-and-design.md#appendix-d-state-machine) |
+| P | Pre-CAD 審查 | — | Evaluator + Human | Concept Route: Reviewed → Verified；**Phase II → III** | [Appendix D](architecture.md#appendix-d-state-machine) |
 | 6 | CAD 審查 + DR EM | — | Evaluator + Knowledge | Evidence Matrix: Draft → Verified | Appendix D |
 | 6e | 證據補齊迴圈 | — | Knowledge | Evidence: Draft → Verified | Appendix D |
 | 7 | KT 決策簽核 | — | Evaluator + Human | Decision Record: Draft → Reviewed；Concept Route: Verified → Baselined | Appendix D |
@@ -256,14 +256,14 @@ flowchart TD
 
 ### 相關文件
 
-- [E3 主文件 §4.1 主流程序列圖](E3--architecture-and-design.md#41-主流程序列圖) — AI Agent 協作視角
-- [E3 Appendix A Forward Subsystem Discovery](E3--architecture-and-design.md#appendix-a-forward-subsystem-discovery-architecture)
-- [E3 Appendix B Forward TRIZ Solver](E3--architecture-and-design.md#appendix-b-forward-triz-solver-architecture)
-- [E3 Appendix C Reverse Anti-Anchor](E3--architecture-and-design.md#appendix-c-reverse-anti-anchor-architecture)
-- [E3 Appendix D State Machine](E3--architecture-and-design.md#appendix-d-state-machine)
-- [E3 Appendix E TRIZ → SCAMPER Flow](E3--architecture-and-design.md#appendix-e-triz--scamper-flow)
-- [00-discover E1x 現狀使用者旅程](../00-discover/E1x--user-journey-map.md)
-- [02-design Create UX Spec](../02-design/specs/create-ux-spec.md)
+- [E3 主文件 §4.1 主流程序列圖](architecture.md#41-主流程序列圖) — AI Agent 協作視角
+- [E3 Appendix A Forward Subsystem Discovery](architecture.md#appendix-a-forward-subsystem-discovery-architecture)
+- [E3 Appendix B Forward TRIZ Solver](architecture.md#appendix-b-forward-triz-solver-architecture)
+- [E3 Appendix C Reverse Anti-Anchor](architecture.md#appendix-c-reverse-anti-anchor-architecture)
+- [E3 Appendix D State Machine](architecture.md#appendix-d-state-machine)
+- [E3 Appendix E TRIZ → SCAMPER Flow](architecture.md#appendix-e-triz--scamper-flow)
+- [00-discover E1x 現狀使用者旅程](../reference/user-journey-map.md)
+- [02-design Create UX Spec](../current/specs/create-ux-spec.md)
 
 ### 下一步
 

@@ -38,9 +38,9 @@
 **審查人員 (Reviewers)**：技術負責人（已參與），Security Lead、Legal / DPO TBD by 2026-Q2 TBD
 
 **相關文檔**：
-- 隱私與合規種子：[`docs/00-discover/E1x--privacy-compliance-seed.md`](../00-discover/E1x--privacy-compliance-seed.md)
-- 架構決策：[`ADR-001 BaaS-First`](../01-define/adrs/ADR-001-baas-first-architecture.md)、[`ADR-003 LLM Hardening`](../01-define/adrs/ADR-003-llm-service-hardening.md)、[`ADR-004 QA/DevOps`](../01-define/adrs/ADR-004-qa-devops-infrastructure.md)
-- 部署與運維：[`E9 Deployment Guide`](E9--deployment-and-operations-guide.md)
+- 隱私與合規種子：[`docs/reference/privacy-compliance-seed.md`](../reference/privacy-compliance-seed.md)
+- 架構決策：[`ADR-001 BaaS-First`](../current/adrs/ADR-001-baas-first-architecture.md)、[`ADR-003 LLM Hardening`](../current/adrs/ADR-003-llm-service-hardening.md)、[`ADR-004 QA/DevOps`](../current/adrs/ADR-004-qa-devops-infrastructure.md)
+- 部署與運維：[`E9 Deployment Guide`](deployment-guide.md)
 
 ---
 

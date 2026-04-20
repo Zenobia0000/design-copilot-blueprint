@@ -14,9 +14,9 @@
 ## 模組: `TrizSolverAgent`
 
 **原始檔**: `backend/app/agents/triz_solver.py`
-**對應架構文件**: [`01-define/E3--architecture-and-design.md` Appendix B](../../../01-define/E3--architecture-and-design.md)
-**對應 BDD Feature**: [`docs/02-design/E5x--bdd-scenarios.md` §Feature 1](../../E5x--bdd-scenarios.md)
-**對應 Spec**: [`specs/triz/E5x--triz-layered-drilldown-optimization.md`](../triz/E5x--triz-layered-drilldown-optimization.md) · [`specs/triz/E5x--triz-multi-solution-adoption-strategy.md`](../triz/E5x--triz-multi-solution-adoption-strategy.md)
+**對應架構文件**: [`current/architecture.md` Appendix B](../../../current/architecture.md)
+**對應 BDD Feature**: [`docs/current/bdd-scenarios.md` §Feature 1](../../bdd-scenarios.md)
+**對應 Spec**: [`specs/triz/triz-layered-drilldown-optimization.md`](../triz/triz-layered-drilldown-optimization.md) · [`specs/triz/triz-multi-solution-adoption-strategy.md`](../triz/triz-multi-solution-adoption-strategy.md)
 **對應 API**: `POST /triz/solve-layered`（`backend/app/routers/triz.py`）
 
 ---

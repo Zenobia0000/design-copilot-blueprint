@@ -210,7 +210,7 @@
 
 ## 7A. 使用者故事與允收標準 (User Stories × UAT)
 
-> **目的**：將第 2、3 節的 Persona / Day-in-the-Life / 痛點 refactor 成 Given/When/Then 風格的可驗證 User Story，供後續 BDD ([`../02-design/E5x--bdd-scenarios.md`](../02-design/E5x--bdd-scenarios.md)) 與 E2E 手測腳本 ([`../02-design/E7x--e2e-manual-scripts/`](../02-design/E7x--e2e-manual-scripts/)) 對應。
+> **目的**：將第 2、3 節的 Persona / Day-in-the-Life / 痛點 refactor 成 Given/When/Then 風格的可驗證 User Story，供後續 BDD ([`../current/bdd-scenarios.md`](../current/bdd-scenarios.md)) 與 E2E 手測腳本 ([`../current/e2e-manual-scripts/`](../current/e2e-manual-scripts/)) 對應。
 >
 > **Story 格式**：`As [role], I want [capability], so that [benefit]`
 > **UAT 格式**：Given/When/Then 三段；每條 3-5 項可驗證 checklist。
@@ -244,7 +244,7 @@
   - [ ] 用戶可編輯/刪除每一項；編輯後 status 改為 user_modified
 
 #### UAT-02（對應 US-02）：TRIZ 分層解矛盾
-- **Given** 已凍結 Brief 且存在 ≥1 formalized contradiction（TC-only，依 [ADR-007](../01-define/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)；使用者**不需手動選擇 TC/PC/SF**，系統自動識別 TC，後續 PC/SF 於 Create 階段派生）
+- **Given** 已凍結 Brief 且存在 ≥1 formalized contradiction（TC-only，依 [ADR-007](../current/adrs/ADR-007-tc-only-explore-pc-sf-derivation-in-create.md)；使用者**不需手動選擇 TC/PC/SF**，系統自動識別 TC，後續 PC/SF 於 Create 階段派生）
 - **When** 使用者點 Create Tab ①「Solve Layered」
 - **Then**：
   - [ ] L1 surface card 於 5s 內串流顯示（skeleton → 實際內容）

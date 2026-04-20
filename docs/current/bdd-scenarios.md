@@ -7,7 +7,7 @@
 **主要作者 (Lead Author):** `RD Design Copilot Team`
 **狀態 (Status):** `Active`
 **對應 VibeCoding 模板:** `03_behavior_driven_development_guide.md`
-**上游依據:** [`01-define/E3x--system-interaction-flow.md`](../01-define/E3x--system-interaction-flow.md) (3 scenarios) · [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md)
+**上游依據:** [`current/system-interaction-flow.md`](../current/system-interaction-flow.md) (3 scenarios) · [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md)
 
 ---
 
@@ -20,7 +20,7 @@
 
 ---
 
-**目的**: 以 Gherkin 結構化描述 RD Design Copilot 的三大使用情境（Forward TRIZ / Reverse Anti-Anchor / Pre-CAD Gate），作為前後端 E2E 測試、`E7x--e2e-manual-scripts/` 手測腳本與 Playwright 自動化的共同事實來源。
+**目的**: 以 Gherkin 結構化描述 RD Design Copilot 的三大使用情境（Forward TRIZ / Reverse Anti-Anchor / Pre-CAD Gate），作為前後端 E2E 測試、`e2e-manual-scripts/` 手測腳本與 Playwright 自動化的共同事實來源。
 
 ---
 
@@ -54,7 +54,7 @@
 ```gherkin
 # Feature: Forward TRIZ 分層解矛盾
 # 對應 E3x: §2 Scenario 1
-# 對應 Spec: specs/triz/E5x--triz-layered-drilldown-optimization.md
+# 對應 Spec: specs/triz/triz-layered-drilldown-optimization.md
 # 對應 API: POST /triz/solve-layered
 
 Feature: Forward TRIZ layered drill-down
@@ -154,7 +154,7 @@ Feature: Reverse Anti-Anchor exploration
 ```gherkin
 # Feature: Pre-CAD Gate 六維審查
 # 對應 E3x: §4 Scenario 3
-# 對應 Spec: specs/review-templates/E5x--pre-cad-review-template.md
+# 對應 Spec: specs/review-templates/pre-cad-review-template.md
 # 對應 API: POST /pre-cad-reviews/{rid}/ai-analyze
 
 Feature: Pre-CAD Gate six-dimension review
@@ -190,7 +190,7 @@ Feature: Pre-CAD Gate six-dimension review
 3. **避免 UI 細節** — 不要測試按鈕顏色/DOM id；測試可觀察的結果（文字、角色、狀態）。
 4. **從 RD 使用者角度編寫** — Gherkin 必須能讓 PM 讀懂。
 5. **tag 規範**：`@happy-path` / `@sad-path` / `@edge-case` / `@smoke` / `@gate` / `@drill-down` / `@phase-b`
-6. **同步 E7x**：每個 `@smoke` Scenario 必須在 [`E7x--e2e-manual-scripts/`](E7x--e2e-manual-scripts/) 有對應手測步驟。
+6. **同步 E7x**：每個 `@smoke` Scenario 必須在 [`e2e-manual-scripts/`](e2e-manual-scripts/) 有對應手測步驟。
 
 **LLM Prompting Guide:**
 > 「請根據以下 BDD Scenario，為 React 19 前端組件生成失敗的 Vitest + Testing Library 測試。情境：[貼上 Gherkin]」
@@ -198,6 +198,6 @@ Feature: Pre-CAD Gate six-dimension review
 ---
 
 **延伸閱讀**:
-- E3x 完整 scenario 敘述 → [`01-define/E3x--system-interaction-flow.md`](../01-define/E3x--system-interaction-flow.md)
-- 對應手測腳本 → [`E7x--e2e-manual-scripts/`](E7x--e2e-manual-scripts/)
-- WBS WS-H Playwright 自動化 → [`01-define/E3x--wbs-development-plan-addendum.md`](../01-define/E3x--wbs-development-plan-addendum.md)
+- E3x 完整 scenario 敘述 → [`current/system-interaction-flow.md`](../current/system-interaction-flow.md)
+- 對應手測腳本 → [`e2e-manual-scripts/`](e2e-manual-scripts/)
+- WBS WS-H Playwright 自動化 → [`archive/wbs-addendum-d-to-h.md`](../archive/wbs-addendum-d-to-h.md)

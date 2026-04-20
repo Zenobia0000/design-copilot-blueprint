@@ -7,7 +7,7 @@
 **主要作者 (Lead Author):** `Backend AI Agents Team`
 **狀態 (Status):** `Active`
 **對應 VibeCoding 模板:** `07_module_specification_and_tests.md`
-**上游:** `[01-define/E3--architecture-and-design.md](../../../01-define/E3--architecture-and-design.md)` Appendix A–E
+**上游:** `[current/architecture.md](../../../current/architecture.md)` Appendix A–E
 
 ---
 
@@ -61,9 +61,9 @@
 
 | 模組                             | 職責                               | 對應 spec                                                                                                         |
 | ------------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `hooks/useLayeredTrizSolve`    | 呼叫 `/triz/solve-layered` 並映射至 UI | `[specs/triz/E5x--triz-layered-drilldown-optimization.md](../triz/E5x--triz-layered-drilldown-optimization.md)` |
-| `hooks/useSubsystemSuggestion` | Tab ② subsystem 建議               | `[specs/explore/E5x--subsystem-persistence-policy.md](../explore/E5x--subsystem-persistence-policy.md)`         |
-| `components/create/*`          | Create Tab ①–④ UI                | `[specs/ux/E5x--create-ux-spec.md](../ux/E5x--create-ux-spec.md)`                                               |
+| `hooks/useLayeredTrizSolve`    | 呼叫 `/triz/solve-layered` 並映射至 UI | `[specs/triz/triz-layered-drilldown-optimization.md](../triz/triz-layered-drilldown-optimization.md)` |
+| `hooks/useSubsystemSuggestion` | Tab ② subsystem 建議               | `[specs/explore/subsystem-persistence-policy.md](../explore/subsystem-persistence-policy.md)`         |
+| `components/create/*`          | Create Tab ①–④ UI                | `[specs/ux/create-ux-spec.md](../ux/create-ux-spec.md)`                                               |
 
 
 ---
@@ -86,7 +86,7 @@
 
 ## 延伸閱讀
 
-- 測試規範 → `[E7x--e2e-manual-scripts/](../../E7x--e2e-manual-scripts/)`
-- 類別關係圖 → `[specs/E5x--class-relationships.md](../E5x--class-relationships.md)`
-- 檔案依賴圖 → `[specs/E5x--file-dependencies.md](../E5x--file-dependencies.md)`
+- 測試規範 → `[e2e-manual-scripts/](../../e2e-manual-scripts/)`
+- 類別關係圖 → `[specs/class-relationships.md](../class-relationships.md)`
+- 檔案依賴圖 → `[specs/file-dependencies.md](../file-dependencies.md)`
 

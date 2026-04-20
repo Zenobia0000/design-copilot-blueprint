@@ -7,9 +7,9 @@
 **主要作者 (Lead Author):** `UX / Frontend Lead`
 **狀態 (Status):** `Active`
 **對應 VibeCoding 模板:** `17_frontend_information_architecture_template.md`
-**上游:** [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md) · [`01-define/E3x--system-interaction-flow.md`](../01-define/E3x--system-interaction-flow.md)
+**上游:** [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md) · [`current/system-interaction-flow.md`](../current/system-interaction-flow.md)
 
-> **說明**：本檔為 IA 骨架；各頁面細節（尤其 Create）在 [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md) 已充分覆蓋。
+> **說明**：本檔為 IA 骨架；各頁面細節（尤其 Create）在 [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md) 已充分覆蓋。
 
 ---
 
@@ -177,7 +177,7 @@ RD Design Copilot
 | **Key Components** | `LayeredSolutionCard`, `MissionContext`, `CreateStepper`, `KnowledgeRefsPanel`, `SubsystemHierarchyView`, `PackageMapPanel`, `SpatialOverlayDialog`, `SpatialOverrideDialog`, `PromoteToLearnedDialog`, `ConvergenceDashboard`, `HumanReviewPanel`, `ArchitectureHaltOverlay`, `MultiSolutionAdoptionPanel`, `ConvergenceGraph`（其餘見 UX spec） |
 | **State** | 提議 `useCreateStore` (Zustand) 管 tab/drill-down；`useLayeredTrizSolve`, `useSubsystemSuggestion` server state |
 | **Related API** | `/triz/solve-layered`, `/scamper/*`, `/contradictions/*`, `/subsystems/*` |
-| **參考 Spec** | **[create-ux-spec](specs/ux/E5x--create-ux-spec.md)**（完整 Tab ①–④） |
+| **參考 Spec** | **[create-ux-spec](specs/ux/create-ux-spec.md)**（完整 Tab ①–④） |
 | **Source** | `src/pages/Create.tsx` |
 
 ### 6.7 PreCadReview
@@ -189,7 +189,7 @@ RD Design Copilot
 | **Key Components** | `SpatialTraceHover`（實作中）；TBD `MustChecklist`, `QualitativeScoreTable`, `CitationDrawer` — `TBD — <fe-lead TBD> by 2026-05-15 TBD`。目前主要使用 `Accordion`, `RadioGroup`, `Progress`, `Dialog` 組件 |
 | **State** | `usePreCadReview` server state；local form state |
 | **Related API** | `/pre-cad-reviews/:rid/ai-analyze`, `/pre-cad-reviews/:rid/sign`, `/must/*` |
-| **參考 Spec** | [pre-cad template](specs/review-templates/E5x--pre-cad-review-template.md), [`evaluator` module](specs/modules/evaluator.md) |
+| **參考 Spec** | [pre-cad template](specs/review-templates/pre-cad-review-template.md), [`evaluator` module](specs/modules/evaluator.md) |
 | **Source** | `src/pages/PreCadReview.tsx` |
 
 ### 6.8 DecisionRecord
@@ -288,7 +288,7 @@ RD Design Copilot
 | **DevSeed** | `/dev-seed` | Dev-only 資料種入工具 | `Button`, `Card`（+ seed script hooks） | local | `/seed/*` (dev) |
 | **NotFound** | `/*` | 404 fallback | 靜態頁 | — | — |
 
-> Wireframe / 完整互動細節：除 Create 已在 [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md) 定案外，其餘頁面 `TBD — <fe-lead TBD> by 2026-05-15 TBD`。
+> Wireframe / 完整互動細節：除 Create 已在 [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md) 定案外，其餘頁面 `TBD — <fe-lead TBD> by 2026-05-15 TBD`。
 
 ## 7. 組件連結與導航系統
 
@@ -328,10 +328,10 @@ RD Design Copilot
 ## 11. 附錄
 
 ### A. 延伸閱讀
-- Create 頁完整 UX → [`specs/ux/E5x--create-ux-spec.md`](specs/ux/E5x--create-ux-spec.md)
-- 前端架構 → [`E5x--frontend-architecture.md`](E5x--frontend-architecture.md)
-- BDD scenarios → [`E5x--bdd-scenarios.md`](E5x--bdd-scenarios.md)
-- E3x 三大 scenario → [`../01-define/E3x--system-interaction-flow.md`](../01-define/E3x--system-interaction-flow.md)
+- Create 頁完整 UX → [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md)
+- 前端架構 → [`frontend-architecture.md`](frontend-architecture.md)
+- BDD scenarios → [`bdd-scenarios.md`](bdd-scenarios.md)
+- E3x 三大 scenario → [`../current/system-interaction-flow.md`](../current/system-interaction-flow.md)
 
 ### B. TBD 清單
 - 各頁面（除 Create）完整 wireframe · command menu · breadcrumb meta · Zustand store 劃分

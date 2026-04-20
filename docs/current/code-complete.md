@@ -8,7 +8,7 @@
 | Status  | Draft                                                 |
 | Gate    | TR6 (Code Complete)                                   |
 | Chair   | Engineering Lead TBD — by gate date TBD               |
-| 對應指引    | [GR6x--code-review-guide](GR6x--code-review-guide.md) |
+| 對應指引    | [code-review-guide](code-review-guide.md) |
 
 
 > **Template** — 於 TR6 gate 會議逐條確認；未勾選者需附 Waiver 或延至 GR7。
@@ -21,7 +21,7 @@
 
 **進入條件 / Entry Criteria**：
 
-- [ ] 所有 WBS workstream（WS-A…WS-H）狀態 = Done 或有明確 Waiver（見 [E3x WBS](../01-define/E3x--wbs-development-plan.md) + [addendum](../01-define/E3x--wbs-development-plan-addendum.md)）
+- [ ] 所有 WBS workstream（WS-A…WS-H）狀態 = Done 或有明確 Waiver（見 [E3x WBS](../archive/wbs-v1-workstream-organization.md) + [addendum](../archive/wbs-addendum-d-to-h.md)）
 - [ ] main 分支 CI 最近 3 次 build 連續綠燈
 - [ ] 所有已標為 P0 的 assumption 皆有 verification_stage ≠ 'unplanned'
 - [ ] Code freeze 公告已發佈（日期 TBD — PM TBD by TBD）
@@ -30,9 +30,9 @@
 
 ## §2 Feature Completion Checklist（從 WBS 抽出 ~15 項）
 
-- [ ] **F-01 (WS-A)** Backend API alignment：所有 endpoint 與 `E5--api-design-specification.md` 一致
+- [ ] **F-01 (WS-A)** Backend API alignment：所有 endpoint 與 `api-spec.md` 一致
 - [ ] **F-02 (WS-A)** Pydantic schemas 已 codegen 對應 TS 型別無 drift
-- [ ] **F-03 (WS-B)** E2E 手測腳本（`02-design/E7x--e2e-manual-scripts/`）至少 1 輪通過
+- [ ] **F-03 (WS-B)** E2E 手測腳本（`current/e2e-manual-scripts/`）至少 1 輪通過
 - [ ] **F-04 (WS-C)** 所有 Mock data 移除 → Live Supabase 整合完成
 - [ ] **F-05 (WS-D)** TRIZ 分層 drill-down（L1/L2/L3）前後端閉環
 - [ ] **F-06 (WS-D)** `layered_triz_solutions` schema 寫入/讀取路徑 E2E 驗證
@@ -50,7 +50,7 @@
 
 ## §3 Code Quality Checklist
 
-參考 [GR6x--code-review-guide](GR6x--code-review-guide.md) 所列命令。
+參考 [code-review-guide](code-review-guide.md) 所列命令。
 
 ### 3.1 Lint / Type / Format
 
@@ -77,7 +77,7 @@
 
 ## §4 UAT 對應檢查（US-01..US-12）
 
-對應 [E1 §7A](../00-discover/E1--project-brief-and-prd.md#7a-使用者故事與允收標準-user-stories--uat)。
+對應 [E1 §7A](../current/project-brief-and-prd.md#7a-使用者故事與允收標準-user-stories--uat)。
 
 - [ ] **US-01** Brief 上傳 → 自動拆解硬約束/矛盾/假設（UAT-01 主要路徑）
 - [ ] **US-02** Create 頁分層 drill-down（L1→L2→L3）（UAT-02）
@@ -96,11 +96,11 @@
 
 ## §5 Documentation Updated
 
-- [ ] [E3 架構](../01-define/E3--architecture-and-design.md) 已同步最新組件與 state machine
-- [ ] [E4 ERD](../01-define/diagrams/E4--erd.md) 反映最新 migration
-- [ ] [E5 API Spec](../02-design/E5--api-design-specification.md) endpoint 清單無 drift
-- [ ] [E5x BDD](../02-design/E5x--bdd-scenarios.md) feature 對應 US-01..12 完備
-- [ ] ADR：本階段新增重大決策皆已落 ADR（`01-define/adrs/`）
+- [ ] [E3 架構](../current/architecture.md) 已同步最新組件與 state machine
+- [ ] [E4 ERD](../current/diagrams/erd.md) 反映最新 migration
+- [ ] [E5 API Spec](../current/api-spec.md) endpoint 清單無 drift
+- [ ] [E5x BDD](../current/bdd-scenarios.md) feature 對應 US-01..12 完備
+- [ ] ADR：本階段新增重大決策皆已落 ADR（`current/adrs/`）
 - [ ] CHANGELOG / Release note 草稿就緒
 
 ---

@@ -1,6 +1,16 @@
 # Explore 階段 TC→多PC 分解 WBS（Explore · Tab 矛盾識別）
 
-> **版本**：1.0 | **日期**：2026-04-09 | **狀態**：Draft · 待啟動 | **Owner**：Explore FE + Backend Agents
+> **版本**：1.0 | **日期**：2026-04-09 | **狀態**：**Partial · L1 critic + decompose_tc_to_pcs 已實作**（`triz_solver.py`），舊 PC/SF 欄位 back-compat 中 | **Owner**：Explore FE + Backend Agents
+
+> ### ⚠️ Back-compat 現況
+>
+> L1 critic 與 `decompose_tc_to_pcs` agent 為**新程式碼**，無 legacy 版本。但相關 schema 欄位仍在過渡：
+>
+> | 欄位 | 位置 | 狀態 |
+> |---|---|---|
+> | `physical_contradiction`, `pc_attribute_a/not_a`, `sf_*` | `schemas.py:380-398` | Explore 階段已停止寫入（`analyst.py:389-396` 主動清零），但欄位仍在請求/回應 schema |
+>
+> **移除時程**：與 WS-D 同步（v1.3 硬移除）。
 > **範圍**：Explore 頁矛盾識別階段，當 AI 識別出 TC 後由 **L1 critic** 判斷是否觸發 **TC→多 PC 深挖**，每個 PC 自動附掛 **分離原則 (16 類)**，結果以 `parent_contradiction_id` FK 方式寫入 `contradictions` 表並以巢狀卡片呈現。
 > **對齊文件**：
 > - `docs/e2e/module/Forward_TRIZ_Solver_Architecture.md` v1.1（§6.2 L2 觸發條件、§6.7 `deepen_link` 契約、§7.0 `solve_triz_layered` 時序）

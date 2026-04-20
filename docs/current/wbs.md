@@ -31,6 +31,20 @@ v1.0 (workstream 組織法 WS-A/B/C) 為**事後回溯型** WBS，追蹤三份 s
 
 此鏈路 **零浮時**；任一環節延誤直接衝擊 M6。W17 中若 5.3.1 未完成，觸發 QA 降級方案（見 5.3.2 備註）。
 
+### 🔀 Feature-Axis Workstreams（與本 release WBS 互補）
+
+本 WBS 以 **release 軸**（M1–M6 里程碑）組織。同時有 5 條 **功能軸** workstream 追蹤具體 feature 分解：
+
+| WS | Feature | 狀態（2026-04-20） |
+|----|---------|------|
+| [WS-D](../wbs-workstreams/WS-D--triz-layered-drilldown-development.md) | TRIZ 分層 Drill-Down | Active v1.6 · 後端仍有 back-compat |
+| [WS-E](../wbs-workstreams/WS-E--subsystem-interface-development.md) | 子系統介面契約 | Draft · 部分進行中 |
+| [WS-F](../wbs-workstreams/WS-F--tc-to-multipc-decomposition.md) | TC→多 PC 分解 | Partial · 新程式碼 shipped、PC/SF 舊欄位待移除 |
+| [WS-G](../wbs-workstreams/WS-G--l3-sf-parallel-check.md) | L3 Su-Field 平行旁路 | Partial · legacy 在跑、新路徑未建 |
+| [WS-H](../wbs-workstreams/WS-H--playwright-e2e-followup.md) | Playwright E2E 補測 | Skeleton · 待排程 |
+
+完整索引與技術債清單見 [`wbs-workstreams/README.md`](../wbs-workstreams/README.md)。
+
 ---
 
 ## 目錄

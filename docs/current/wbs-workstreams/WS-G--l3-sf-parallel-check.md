@@ -1,6 +1,22 @@
 # Explore L3 (SF) 平行旁路 WBS（Create · TRIZ Solve 分層完整化）
 
-> **版本**：0.1 Skeleton | **日期**：2026-04-09 | **狀態**：Draft · 待啟動（等 L2 WBS P0/P1 上線後）
+> **版本**：0.1 Skeleton | **日期**：2026-04-09 | **狀態**：**Partial · Legacy SF 在跑，L3 結構化檢核未實作** | **Owner**：TRIZ Solver Backend
+
+> ### ⚠️ 文件 vs 現況落差（2026-04-20 審核）
+>
+> 原狀態寫「Skeleton 待啟動」，但 codebase 實際狀況：
+>
+> | 元件 | 實際狀態 |
+> |---|---|
+> | `analyze_sufield()` legacy path | 🟢 **已在跑**（`triz_solver.py:199`），`POST /triz/sufield` 直接呼叫 |
+> | `_solve_sf()` 於 `/triz/solve` | 🟢 在跑，但內部 delegate 給 legacy `analyze_sufield()` |
+> | `_solve_sf_structural_check()` 新路徑 | 🔴 **尚未實作** — 這才是本 WS 要做的 |
+> | 76 標準解知識庫載入 | 🟢 `triz_kb.py::load_76_standard_solutions()` 已就緒 |
+> | L3 feature flag（類似 `VITE_TRIZ_LAYERED_MODE`） | 🔴 未建立 |
+>
+> **真正的缺口**：不是「還沒啟動」，而是「legacy 在跑、但結構化 L3（76 標準解對應 + 差異分析）的新路徑還沒接上」。
+>
+> **後續**：當 L3 新路徑實作完成後，同 WS-D 模式（feature flag → primitive 保留 → 逐步移除）處理 legacy。
 > **前置 WBS**：`Explore_TC_to_MultiPC_Decomposition_WBS.md`（L1→L2 分解；已規劃）
 > **範圍**：把 TRIZ 分層解題的 **L3 (SF) 平行旁路** 完整落地，包含 `solve_triz_layered` orchestrator、`differential_analyzer`、F2 完整切換到 `LayeredTrizSolution[]` 輸入，並完成 Explore 頁的「SF 三選一」UX 退場決策。
 > **對齊文件**：

@@ -1,6 +1,24 @@
 # TRIZ 分層 Drill-Down 開發 WBS（Create · Tab ①）
 
-> **版本**：1.6 | **日期**：2026-04-13 | **狀態**：v1.5 + feature flag 預設 on + 舊版 TC/PC/SF UI 移除 + type filter 移除 + Tab ① ConvergenceDashboard 移除 | **Owner**：Create FE + TRIZ Solver Backend
+> **版本**：1.6 | **日期**：2026-04-13 | **狀態**：v1.5 shipped · feature flag `VITE_TRIZ_LAYERED_MODE=true` 預設 on · 前端舊 UI 已移除 | **Owner**：Create FE + TRIZ Solver Backend
+
+> ### ⚠️ 尚存 back-compat（技術債）
+>
+> 前端 UI 已切換到 layered，**但後端刻意保留三條舊路徑作為 primitive**：
+>
+> | Back-compat 項目 | 位置 | 狀態 |
+> |---|---|---|
+> | `POST /triz/solve` 舊端點 | `backend/app/routers/triz.py:26-35` | docstring 標 deprecated，但仍可呼叫 |
+> | `_solve_tc()` / `_solve_pc()` / `_solve_sf()` primitive solvers | `backend/app/agents/triz_solver.py:68-92` | 被 `solve_triz_layered()` 使用，也被舊端點直呼 |
+> | `physical_contradiction` / `pc_attribute_*` / `sf_*` schema 欄位 | `backend/app/models/schemas.py:380-398` | 標 `# deprecated — PC/SF 改於 Create 階段自 TC 派生`，`analyst.py:389-396` 主動清零 |
+>
+> **移除時程**（草案，待 Tech Lead 確認）：
+> - **v1.1**：`/triz/solve` 端點加 `Deprecation` header + `Sunset` header（RFC 8594）
+> - **v1.2**：schema 欄位改 Pydantic `deprecated=True`（OpenAPI 會顯示 warning）
+> - **v1.3**：硬移除舊端點與 primitive solvers，schemas 欄位刪除
+> - **觸發條件**：至少 1 個 release cycle 無呼叫 → 才移除
+>
+> 相關決策：ADR-007（TC-only Explore, PC/SF derive in Create）
 
 ### 完成度 Dashboard (v1.5)
 

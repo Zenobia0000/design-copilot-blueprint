@@ -82,6 +82,6 @@ npm run test
 
 ## 想了解更多
 
-- **完整 Workflow Manual**：[`reference/workflow-manual.md`](../reference/workflow-manual.md)
-- **Cookbook**：[`reference/development-workflow-cookbook.md`](../reference/development-workflow-cookbook.md)
-- **Code Review Guide**：[`current/code-review-guide.md`](../current/code-review-guide.md)
+- **系統會怎麼壞**：[`current/failure-modes.md`](../current/failure-modes.md)
+- **On-call 處理 SOP**：[`current/runbook-oncall.md`](../current/runbook-oncall.md)
+- **活躍風險清單**：[`reference/assumption-risk-register.md`](../reference/assumption-risk-register.md)

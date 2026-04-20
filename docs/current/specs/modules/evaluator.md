@@ -15,7 +15,7 @@
 
 **原始檔**: `backend/app/agents/evaluator.py`
 **對應架構文件**: `[current/architecture.md` Appendix D](../../../current/architecture.md)
-**對應 BDD Feature**: `[docs/current/bdd-scenarios.md` §Feature 3 (Pre-CAD)](../../bdd-scenarios.md)
+**對應 BDD Feature**: `[docs/current/bdd-scenarios.md` §Feature 3 (Pre-CAD)](../../../archive/deprecated-2026-04-20/bdd-scenarios.md)
 **對應素材**: `[specs/review-templates/pre-cad-review-template.md](../review-templates/pre-cad-review-template.md)`
 **對應 API**: `POST /pre-cad-reviews/:rid/ai-analyze`, `GET /must/`*（`backend/app/routers/pre_cad.py`, `backend/app/routers/must.py`）
 

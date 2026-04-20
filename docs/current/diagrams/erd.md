@@ -22,7 +22,7 @@
 
 **範圍**：
 - 權威來源：`supabase/migrations/000_full_deploy.sql`（31 表一鍵部署）+ `001`–`010`（增量變更，3 張新表、若干 ALTER TABLE）。
-- 不在範圍：Pydantic schemas.py 衍生模型（見 [E5 §Schema 映射](../../current/api-spec.md)）、前端 TS 型別（見 [E6x codegen](../../current/schema-codegen-workflow.md)）。
+- 不在範圍：Pydantic schemas.py 衍生模型（見 [E5 §Schema 映射](../../current/api-spec.md)）、前端 TS 型別（見 [E6x codegen](../../archive/deprecated-2026-04-20/schema-codegen-workflow.md)）。
 - Supabase `auth.users` 被視為外部系統，不展開；`profiles.user_id` 邏輯上指向它。
 
 **統計（以 migration 為準）**：
@@ -482,8 +482,8 @@ erDiagram
 | [E3 §5 數據架構](../architecture.md#5-數據架構)                                 | 架構層級的描述；本文件是其完整 ERD 展開                |
 | [E5 API Design Spec](../../current/api-spec.md)                         | Pydantic schemas 與 endpoints 映射                    |
 | [E5x Class Relationships](../../current/specs/class-relationships.md)                  | 類別關係圖（應用層面），與本 ERD 的資料層面互補        |
-| [E6x Schema Codegen Workflow](../../current/schema-codegen-workflow.md)                | SQL → Pydantic → TS 型別產生流程                      |
-| [E8 §F AI-14](../../current/security-checklist.md)                       | RLS 跨租戶測試行動項                                   |
+| [E6x Schema Codegen Workflow](../../archive/deprecated-2026-04-20/schema-codegen-workflow.md)                | SQL → Pydantic → TS 型別產生流程                      |
+| [E8 §F AI-14](../../external/security-checklist.md)                       | RLS 跨租戶測試行動項                                   |
 | `supabase/migrations/*.sql`                                                                   | 本文件唯一權威素材                                     |
 
 ---

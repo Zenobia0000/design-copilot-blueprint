@@ -15,7 +15,7 @@
 
 **原始檔**: `backend/app/agents/analyst.py`
 **對應架構文件**: [`current/architecture.md` Appendix A (Forward Subsystem Discovery) + §11 Analyst Agent](../../../current/architecture.md#appendix-a-forward-subsystem-discovery-architecture)
-**對應 BDD Feature**: [`docs/current/bdd-scenarios.md` §Feature Brief / Socratic / Anti-Anchor](../../bdd-scenarios.md)
+**對應 BDD Feature**: [`docs/current/bdd-scenarios.md` §Feature Brief / Socratic / Anti-Anchor](../../../archive/deprecated-2026-04-20/bdd-scenarios.md)
 **對應 Prompt**: `backend/app/prompts/analyst.py`
 **對應 API**:
 - `POST /analyst/extract-brief`, `POST /analyst/rewrite-mission`

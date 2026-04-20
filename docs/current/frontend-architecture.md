@@ -223,7 +223,7 @@ Source: `vite.config.ts`（完整檔案 L1–L39）
 ## 第八部分：前後端協作契約
 
 - **API 契約**：見 [`api-spec.md`](api-spec.md)。
-- **Schema codegen**：Pydantic → TS 一鍵同步，見 [`schema-codegen-workflow.md`](schema-codegen-workflow.md)。
+- **Schema codegen**：Pydantic → TS 一鍵同步，見 [`schema-codegen-workflow.md`](../archive/deprecated-2026-04-20/schema-codegen-workflow.md)。
 - **命名轉換**：前端 camelCase、後端 snake_case；`src/integrations/` 擔任 adapter。參 [`specs/explore/tc-to-multipc-type-alignment.md`](specs/explore/tc-to-multipc-type-alignment.md)。
 - **錯誤契約**：後端 `{error:{type,code,message,param,request_id}}` → 前端 normalize 成 `ApiError` 物件並 toast。
 
@@ -252,10 +252,10 @@ Source: `vite.config.ts`（完整檔案 L1–L39）
 
 ### A. 延伸閱讀（已在其他 spec 覆蓋）
 - Create 頁完整 UX → [`specs/ux/create-ux-spec.md`](specs/ux/create-ux-spec.md)
-- 資訊架構總覽 → [`frontend-information-architecture.md`](frontend-information-architecture.md)
+- 資訊架構總覽 → [`frontend-information-architecture.md`](../archive/deprecated-2026-04-20/frontend-information-architecture.md)
 - 檔案依賴 → [`specs/file-dependencies.md`](specs/file-dependencies.md)
 - 類別關係 → [`specs/class-relationships.md`](specs/class-relationships.md)
-- 專案結構 → [`project-structure-guide.md`](project-structure-guide.md)
+- 專案結構 → [`project-structure-guide.md`](../archive/deprecated-2026-04-20/project-structure-guide.md)
 
 ### B. TBD 清單
 - Bundle budget 定案 · Storybook 建置 · i18n 策略 · 完整 design token · monitoring 方案

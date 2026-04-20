@@ -210,7 +210,7 @@
 
 ## 7A. 使用者故事與允收標準 (User Stories × UAT)
 
-> **目的**：將第 2、3 節的 Persona / Day-in-the-Life / 痛點 refactor 成 Given/When/Then 風格的可驗證 User Story，供後續 BDD ([`../current/bdd-scenarios.md`](../current/bdd-scenarios.md)) 與 E2E 手測腳本 ([`../current/e2e-manual-scripts/`](../current/e2e-manual-scripts/)) 對應。
+> **目的**：將第 2、3 節的 Persona / Day-in-the-Life / 痛點 refactor 成 Given/When/Then 風格的可驗證 User Story，供後續 BDD ([`../current/bdd-scenarios.md`](../archive/deprecated-2026-04-20/bdd-scenarios.md)) 與 E2E 手測腳本 ([`../current/e2e-manual-scripts/`](../current/e2e-manual-scripts/)) 對應。
 >
 > **Story 格式**：`As [role], I want [capability], so that [benefit]`
 > **UAT 格式**：Given/When/Then 三段；每條 3-5 項可驗證 checklist。

@@ -7,9 +7,10 @@
 ```
 docs/
 ├── START-HERE/      ← 新人 15 分鐘入口（3 份）
-├── current/         ← 做事會用到的規格與流程
-├── reference/       ← 方法論、調研、背景知識
-└── archive/         ← 已被取代的歷史版本
+├── current/         ← 做事會用到的（8 份核心 + 子目錄）
+├── reference/       ← 活躍的背景知識（2 份）
+├── external/        ← 對外利害關係人文件（SoW / 合規 / 簡報）
+└── archive/         ← 歷史版本與已停用文件
 ```
 
 ## 快速路徑
@@ -19,43 +20,58 @@ docs/
 | 新進團隊成員 | [START-HERE/01 · 我們在做什麼](START-HERE/01-what-we-build.md) |
 | 想了解系統怎麼運作 | [START-HERE/02 · 系統怎麼運作](START-HERE/02-how-it-works.md) |
 | 要開始開發 | [START-HERE/03 · 怎麼開發](START-HERE/03-how-to-contribute.md) |
-| 找某份規格/ADR | 進 [`current/`](current/) |
-| 查 TRIZ / SCAMPER / KT 方法論 | 進 [`reference/`](reference/) |
-| 投資人 / BD 簡報 | [`reference/presentations/`](reference/presentations/) |
+| 半夜三點 on-call | [current/runbook-oncall.md](current/runbook-oncall.md) |
+| 這個系統會怎麼壞 | [current/failure-modes.md](current/failure-modes.md) |
 
-## current/ 主要文件
+## current/ — 做事會用到的（8 份）
 
-| 類別 | 文件 |
+| 檔案 | 用途 |
 |---|---|
-| 產品 | [`project-brief-and-prd.md`](current/project-brief-and-prd.md) · [`statement-of-work.md`](current/statement-of-work.md) |
-| 架構 | [`architecture.md`](current/architecture.md) · [`system-interaction-flow.md`](current/system-interaction-flow.md) · [`adrs/`](current/adrs/) · [`diagrams/`](current/diagrams/) |
-| 規劃 | [`wbs.md`](current/wbs.md) · [`wbs-workstreams/`](current/wbs-workstreams/) |
-| 設計 | [`api-spec.md`](current/api-spec.md) · [`system-design-overview.md`](current/system-design-overview.md) · [`bdd-scenarios.md`](current/bdd-scenarios.md) · [`specs/`](current/specs/) |
-| 前端 | [`frontend-architecture.md`](current/frontend-architecture.md) · [`frontend-information-architecture.md`](current/frontend-information-architecture.md) |
-| 開發 | [`code-complete.md`](current/code-complete.md) · [`code-review-guide.md`](current/code-review-guide.md) · [`integration.md`](current/integration.md) · [`project-structure-guide.md`](current/project-structure-guide.md) · [`schema-codegen-workflow.md`](current/schema-codegen-workflow.md) |
-| 交付 | [`security-checklist.md`](current/security-checklist.md) · [`deployment-guide.md`](current/deployment-guide.md) · [`documentation-guide.md`](current/documentation-guide.md) · [`user-manual.md`](current/user-manual.md) · [`ga-readiness.md`](current/ga-readiness.md) · [`operations/`](current/operations/) · [`migrations/`](current/migrations/) · [`e2e-manual-scripts/`](current/e2e-manual-scripts/) |
+| [`project-brief-and-prd.md`](current/project-brief-and-prd.md) | 我們在做什麼、為誰做 |
+| [`architecture.md`](current/architecture.md) | 系統架構 + C4 圖 + 附錄 A-E |
+| [`api-spec.md`](current/api-spec.md) | 16 AI 端點規格 |
+| [`frontend-architecture.md`](current/frontend-architecture.md) | 前端結構 |
+| [`wbs.md`](current/wbs.md) | 工作分解與進度 |
+| [`deployment-guide.md`](current/deployment-guide.md) | 部署流程 |
+| [`runbook-oncall.md`](current/runbook-oncall.md) | On-call SOP |
+| [`failure-modes.md`](current/failure-modes.md) | 已知失敗模式 |
 
-## reference/ 背景知識
+**子目錄**：
+- [`adrs/`](current/adrs/) — 7 份架構決策（時間膠囊，不要刪）
+- [`diagrams/`](current/diagrams/) — ERD 等視覺化
+- [`specs/`](current/specs/) — modules（7 Agent 介面）+ review-templates
+- [`wbs-workstreams/`](current/wbs-workstreams/) — WS-D~H feature workstreams
+- [`operations/`](current/operations/) — 2 份 rollout runbook
+- [`migrations/`](current/migrations/) — SQL migrations（程式碼）
+- [`e2e-manual-scripts/`](current/e2e-manual-scripts/) — 人工 E2E 測試腳本
 
-| 類別 | 文件 |
+## reference/ — 活躍背景知識（2 份）
+
+| 檔案 | 用途 |
 |---|---|
-| 開發流程手冊 | [`workflow-manual.md`](reference/workflow-manual.md) · [`development-workflow-cookbook.md`](reference/development-workflow-cookbook.md) |
-| 方法論 | [`methodology-overview.md`](reference/methodology-overview.md) · [`methodology-scamper-triz.md`](reference/methodology-scamper-triz.md) · [`methodology-kt-robust.md`](reference/methodology-kt-robust.md) · [`systematic-decision-process.md`](reference/systematic-decision-process.md) · [`system-spec.md`](reference/system-spec.md) |
-| 使用者與市場 | [`user-journey-map.md`](reference/user-journey-map.md) · [`user-research-synthesis.md`](reference/user-research-synthesis.md) · [`market-sizing.md`](reference/market-sizing.md) · [`competitive-landscape.md`](reference/competitive-landscape.md) · [`stakeholder-brief.md`](reference/stakeholder-brief.md) |
-| 風險與合規 | [`assumption-risk-register.md`](reference/assumption-risk-register.md) · [`privacy-compliance-seed.md`](reference/privacy-compliance-seed.md) |
-| 第一性原理 | [`first-principles-analysis.md`](reference/first-principles-analysis.md) |
-| 對外簡報 | [`presentations/`](reference/presentations/) |
+| [`methodology-overview.md`](reference/methodology-overview.md) | 8 步驟 E2E 整合流程（TRIZ+SCAMPER+KT 交織） |
+| [`assumption-risk-register.md`](reference/assumption-risk-register.md) | 活躍風險追蹤（TR-xx / BR-xx / LOF-xx） |
 
-## archive/ 歷史版本
+## external/ — 對外利害關係人（這不是 RD 每天讀的）
 
-| 文件 | 被取代於 |
+| 對象 | 檔案 |
 |---|---|
-| [`wbs-v1-workstream-organization.md`](archive/wbs-v1-workstream-organization.md) | v2（`current/wbs.md`，2026-04-15） |
-| [`wbs-addendum-d-to-h.md`](archive/wbs-addendum-d-to-h.md) | 內容併入 `current/wbs.md` Appendix |
-| [`superseded/`](archive/superseded/) | 早期 PRD、狀態機、功能規格等前期版本 |
+| 客戶 / 合約 | [`statement-of-work.md`](external/statement-of-work.md) · [`user-manual.md`](external/user-manual.md) |
+| 合規 / 資安 | [`security-checklist.md`](external/security-checklist.md) · [`privacy-compliance-seed.md`](external/privacy-compliance-seed.md) |
+| 投資人 / BD | [`market-sizing.md`](external/market-sizing.md) · [`competitive-landscape.md`](external/competitive-landscape.md) · [`stakeholder-brief.md`](external/stakeholder-brief.md) · [`presentations/`](external/presentations/) |
 
-## 文件狀態約定
+## archive/ — 歷史
 
-- **當前即真相**：`current/` 裡的任何文件就是現行事實，不需要版本號比對
-- **歷史不刪，只隔離**：取代的版本搬到 `archive/`，不從 git 刪除
-- **新人 15 分鐘**：進 `START-HERE/` 三份文件能答出「我們做什麼 / 怎麼做 / 我怎麼貢獻」就算過關
+| 類型 | 路徑 |
+|---|---|
+| WBS 舊版 | [`wbs-v1-workstream-organization.md`](archive/wbs-v1-workstream-organization.md) · [`wbs-addendum-d-to-h.md`](archive/wbs-addendum-d-to-h.md) |
+| 2026-04-20 精簡時停用 | [`deprecated-2026-04-20/`](archive/deprecated-2026-04-20/) — Gate 模板、方法論教學、流程手冊、specs/triz/explore/ux 等，需要時再挖 |
+| 更早已取代版本 | [`superseded/`](archive/superseded/) — 早期 PRD、狀態機、功能規格 |
+
+## 文件治理原則
+
+1. **當前即真相**：`current/` 裡的任何文件就是現行事實，不需要版本號比對
+2. **歷史不刪，只隔離**：停用的文件搬到 `archive/`，用 git mv 保留歷史
+3. **新人 15 分鐘**：進 `START-HERE/` 能答出「我們做什麼 / 怎麼做 / 我怎麼貢獻」就算過關
+4. **不寫文件解釋文件**：方法論寫在程式碼裡，就別在 docs 重複一次
+5. **Gate 應該是 CI 不是 Markdown**：`code-complete.md` / `integration.md` 這類 Gate 模板已停用，用自動化檢查取代

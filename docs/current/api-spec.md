@@ -267,7 +267,7 @@ ISO 8601 + UTC（e.g. `2026-04-15T10:00:00Z`）。
 ## 8. 資料模型/Schema 定義 (Data Models / Schema Definitions)
 
 **事實來源**：`backend/app/models/schemas.py`（單檔，~80+ Pydantic 類別）。
-**前端鏡像**：`src/types/generated/*.ts`（`pydantic2ts` 產出，見 [`schema-codegen-workflow.md`](schema-codegen-workflow.md)）。
+**前端鏡像**：`src/types/generated/*.ts`（`pydantic2ts` 產出，見 [`schema-codegen-workflow.md`](../archive/deprecated-2026-04-20/schema-codegen-workflow.md)）。
 
 ### 8.1 核心 Schema 索引（抽樣）
 

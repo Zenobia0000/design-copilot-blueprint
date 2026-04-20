@@ -15,7 +15,7 @@
 
 **原始檔**: `backend/app/agents/scamper_feedback.py`
 **對應架構文件**: [`current/architecture.md` Appendix E (TRIZ → SCAMPER Flow)](../../../current/architecture.md#appendix-e-triz--scamper-flow)
-**對應 BDD Feature**: [`docs/current/bdd-scenarios.md` §Feature SCAMPER](../../bdd-scenarios.md)
+**對應 BDD Feature**: [`docs/current/bdd-scenarios.md` §Feature SCAMPER](../../../archive/deprecated-2026-04-20/bdd-scenarios.md)
 **對應 API**: `POST /scamper/feedback`（`backend/app/routers/scamper.py`）
 **對應 WBS**: WP-3.5 SCAMPER → 矛盾反饋閉環
 
